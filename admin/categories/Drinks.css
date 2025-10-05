@@ -1,0 +1,147 @@
+body {
+  font-family: 'Cairo', sans-serif;
+  background: linear-gradient(to bottom right, #e3f2fd, #fce4ec);
+  margin: 0;
+  padding: 30px;
+}
+
+/* عنوان الصفحة */
+.page-title {
+  text-align: center;
+  color: #002b5b;
+  margin-top: 3px;
+  margin-bottom: 40px;
+  font-size: 28px;
+}
+
+/* زر الرجوع */
+.back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: linear-gradient(45deg,#2196f3,#9c27b0);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+}
+.back-button:hover {
+  background-color: #cbd8e6;
+}
+
+/* الحاوية العامة */
+.products-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 50px;
+}
+
+/* كارت المنتج */
+.product-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 75%;
+  max-width: 720px;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+  padding: 18px 20px;
+  transition: 0.3s ease;
+
+  /* أنيميشن البداية */
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+}
+.product-card:hover {
+  transform: scale(1.015);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+/* صورة المنتج + تأثير hover */
+.product-card img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-left: 16px;
+  border: 1px solid #eee;
+  transition: 0.3s ease;
+}
+.product-card img:hover {
+  transform: scale(1.07);
+}
+
+/* تفاصيل المنتج */
+.details {
+  flex-grow: 1;
+}
+.details h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #002b5b;
+}
+.details p {
+  margin: 4px 0;
+  color: #4b6584;
+  font-size: 14px;
+}
+
+/* زر السلة */
+.add-to-cart {
+  background: linear-gradient(45deg,#2196f3,#9c27b0);
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.add-to-cart:hover {
+  box-shadow: 0 0 10px rgba(94, 75, 216, 0.4);
+}
+
+/* أنيميشن ظهور تدريجي */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ترتيب ظهور الكروت واحد ورا التاني */
+.product-card:nth-child(1) { animation-delay: 0.1s; }
+.product-card:nth-child(2) { animation-delay: 0.3s; }
+.product-card:nth-child(3) { animation-delay: 0.5s; }
+.product-card:nth-child(4) { animation-delay: 0.7s; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .product-card {
+    width: 90%;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: right;
+  }
+
+  .product-card img {
+    margin: 0 auto 12px;
+    display: block;
+  }
+
+  .add-to-cart {
+    align-self: flex-end;
+    margin-top: 10px;
+  }
+}

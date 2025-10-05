@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فئة فارغة</title>
+  <link rel="stylesheet" href="categoris.css">
+  <style>
+    .empty-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .empty-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      opacity: 0.5;
+    }
+
+    .empty-message {
+      font-size: 24px;
+      color: #666;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+
+    .back-btn {
+      background: linear-gradient(45deg, #2196f3, #9c27b0);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: linear-gradient(45deg, #1769aa, #7b1fa2);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-animation"></div>
+
+  <!-- زر الصفحة الرئيسية -->
+  <a href="../Scanner/scanner.html" class="home-icon-btn" title="الرجوع إلى الصفحة الرئيسية">
+    <img src="https://cdn-icons-png.flaticon.com/512/25/25694.png" alt="Home Icon">
+  </a>
+
+  <header class="sticky-header">
+    <h1>الفئة المطلوبة</h1>
+  </header>
+
+  <div class="empty-container">
+    <div class="empty-icon">📦</div>
+    <div class="empty-message">لا تتوفر منتجات حاليا في هذه الفئه</div>
+    <a href="categoris.html" class="back-btn">العودة للأقسام</a>
+  </div>
+
+  <footer>
+    <p class="footer-text">© جميع الأقسام مصممة بعناية واحترافية لراحتك ✨</p>
+  </footer>
+</body>
+</html> 

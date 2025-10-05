@@ -1,0 +1,599 @@
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>لوحة تحكم المتجر</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      --primary-purple: #6a0dad;
+      --light-purple: #e0b0ff;
+      --soft-gray: #f0f2f5;
+      --dark-text: #333;
+      --light-text: #fff;
+      --card-bg: #ffffff;
+      --border-color: #e0e0e0;
+      --shadow-color: rgba(0, 0, 0, 0.08);
+      --hover-shadow: rgba(0, 0, 0, 0.15);
+      --input-border: #ccc;
+      --input-focus-border: #888;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: var(--dark-text);
+      min-height: 100vh;
+    }
+
+    .dashboard-container {
+      display: flex;
+      width: 100%;
+      max-width: 1400px;
+      background-color: transparent;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px var(--shadow-color);
+      min-height: 100vh;
+      margin: 0 auto;
+      direction: rtl;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: var(--card-bg);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border-color);
+      border-radius: 16px 0 0 16px;
+      min-height: 100vh;
+      box-shadow: -4px 0 12px rgba(150, 90, 220, 0.2);
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .sidebar-header h3 {
+      color: var(--primary-purple);
+      font-size: 2em;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .sidebar-header p {
+      color: var(--primary-purple);
+      font-weight: 500;
+      margin-top: 6px;
+      opacity: 0.8;
+    }
+
+    .sidebar-nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar-nav li {
+      margin-bottom: 10px;
+    }
+
+    .sidebar-nav .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 15px;
+      color: var(--dark-text);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+      font-weight: 500;
+      gap: 10px;
+      justify-content: flex-start;
+    }
+
+    .sidebar-nav .nav-item i {
+      margin-left: 0;
+      margin-right: 10px;
+      font-size: 1.1em;
+      color: var(--primary-purple);
+      order: 0;
+    }
+
+    .sidebar-nav .nav-item span {
+      order: 1;
+    }
+
+    .sidebar-nav .nav-item:hover {
+      background-color: var(--primary-purple);
+      color: var(--light-text);
+      transform: translateX(-5px);
+    }
+
+    .sidebar-nav .nav-item:hover i {
+      color: var(--light-text);
+    }
+
+    .sidebar-nav .nav-item.active {
+      background-color: var(--primary-purple);
+      color: var(--light-text);
+      box-shadow: 0 4px 10px rgba(106, 13, 173, 0.3);
+    }
+
+    .sidebar-nav .nav-item.active i {
+      color: var(--light-text);
+    }
+
+    .main-content {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 40px;
+      background: var(--card-bg);
+      border-radius: 0 16px 16px 0;
+      min-height: 100vh;
+      overflow-y: auto;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0;
+      width: 100%;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 60px;
+      font-size: 3.3em;
+      font-weight: 700;
+      color: var(--dark-text);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-bottom: 40px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid #f0f0f0;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: var(--dark-text);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      border-color: #6a0dad;
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      color: #555;
+      font-size: 1.2em;
+      font-weight: 600;
+    }
+
+    .card p {
+      font-size: 2em;
+      font-weight: 700;
+      color: #6a0dad;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    /* تصميم خاص للكاردات الكبيرة */
+    .card.large-card {
+      grid-column: span 1;
+      min-height: 400px;
+      margin-bottom: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    /* تصميم للكاردات في صف واحد */
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .cards-row .card {
+      min-height: 400px;
+    }
+
+    .table-section {
+      margin-top: 20px;
+      overflow-x: auto;
+      flex-grow: 1;
+    }
+
+    .table-section table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      min-width: 400px;
+    }
+
+    .table-section th,
+    .table-section td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+      font-weight: 500;
+      color: var(--dark-text);
+    }
+
+    .table-section th {
+      background-color: #f8f9fa;
+      font-weight: 600;
+      color: #555;
+    }
+
+    .table-section tbody tr:hover {
+      background-color: #f8f9fa;
+    }
+
+    .success {
+      color: #28a745;
+      font-weight: 600;
+    }
+
+    .failed {
+      color: #dc3545;
+      font-weight: 600;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .cards-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+      
+      .main-content {
+        padding: 20px;
+      }
+      
+      .container {
+        padding: 0;
+      }
+      
+      h1 {
+        font-size: 2.8em;
+        margin-bottom: 50px;
+      }
+      
+      .card {
+        padding: 20px;
+      }
+      
+      .card p {
+        font-size: 1.5em;
+      }
+      
+      .sidebar {
+        width: 100%;
+        height: auto;
+        border-radius: 16px 16px 0 0;
+        box-shadow: none;
+        padding: 15px 20px;
+        flex-direction: row;
+        justify-content: space-around;
+        border-left: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .sidebar-header {
+        display: none;
+      }
+      .sidebar-nav ul {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+      }
+      .sidebar-nav li {
+        margin-bottom: 0;
+      }
+      .sidebar-nav .nav-item {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
+      .main-content {
+        border-radius: 0 0 16px 16px;
+        margin-top: 0;
+        min-height: auto;
+      }
+      .dashboard-container {
+        flex-direction: column;
+        max-width: 100%;
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container" dir="rtl" lang="ar">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="القائمة الجانبية">
+      <div class="sidebar-header">
+        <h3>لوحة التحكم</h3>
+        <p id="adminName">مرحباً بك!</p>
+      </div>
+      <nav class="sidebar-nav" aria-label="روابط التنقل">
+        <ul>
+          <li><a href="#" class="nav-item active" aria-current="page"><i class="fas fa-th-large"></i><span>لوحة التحكم</span></a></li>
+          <li><a href="../add_product_page (1)/add-product.html" class="nav-item"><i class="fas fa-plus-circle"></i><span>إضافة أو تعديل</span></a></li>
+          <li><a href="../products.html" class="nav-item"><i class="fas fa-box"></i><span>المنتجات</span></a></li>
+          <li><a href="../categories/categoris.html" class="nav-item"><i class="fas fa-tags"></i><span>الفئات</span></a></li>
+          <li><a href="#" class="nav-item" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>تسجيل الخروج</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="main-content" role="main" aria-label="محتوى لوحة التحكم">
+      <div class="container">
+        <h1>لوحة تحكم المتجر</h1>
+        
+        <!-- أول 3 كروت في صف واحد -->
+        <section class="cards" aria-label="معلومات المبيعات والطلبات">
+          <article class="card" role="region" aria-labelledby="sales-today">
+            <h3 id="sales-today">مبيعات اليوم</h3>
+            <p>0</p>
+          </article>
+          <article class="card" role="region" aria-labelledby="orders-count">
+            <h3 id="orders-count">الطلبات</h3>
+            <p>23</p>
+          </article>
+          <article class="card" role="region" aria-labelledby="top-item">
+            <h3 id="top-item">أفضل منتج</h3>
+            <p>حبوب القهوة</p>
+          </article>
+        </section>
+        
+        <!-- الكروت الكبيرة في صف واحد -->
+        <section class="cards-row" aria-label="مخططات وعمليات">
+          <article class="card large-card" role="region" aria-labelledby="sales-7days">
+            <h3 id="sales-7days" class="mb-4 font-semibold text-gray-700">المبيعات خلال 7 أيام</h3>
+            <canvas id="barChart" width="750" height="350" style="max-width:100%;height:220px;" aria-label="مخطط بياني للمبيعات خلال 7 أيام" role="img"></canvas>
+          </article>
+          <article class="card large-card" role="region" aria-labelledby="transactions-table-title">
+            <h3 id="transactions-table-title" class="mb-4 font-semibold text-gray-700">العمليات</h3>
+            <div class="table-section" role="region" aria-label="جدول العمليات">
+              <table aria-describedby="transactions-table-title">
+                <thead>
+                  <tr>
+                    <th scope="col">الوقت</th>
+                    <th scope="col">المبلغ</th>
+                    <th scope="col">الحالة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- كروت الفئات -->
+        <section class="cards" id="categories-cards" aria-label="كروت الفئات">
+          <article class="card" role="region" aria-labelledby="sales-today-cat">
+            <h3 id="sales-today-cat">مبيعات اليوم</h3>
+            <p>1,550ج.م</p>
+          </article>
+          <article class="card" role="region" aria-labelledby="orders-count-cat">
+            <h3 id="orders-count-cat">الطلبات</h3>
+            <p>23</p>
+          </article>
+          <article class="card" role="region" aria-labelledby="top-item-cat">
+            <h3 id="top-item-cat">أفضل منتج</h3>
+            <p>حبوب القهوة</p>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("barChart");
+    const ctx = canvas.getContext("2d");
+    const data = [300, 450, 200, 600, 700, 400, 550];
+    const labels = ["الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"];
+    const barWidth = 50;
+    const gap = 50;
+    const maxBarHeight = 200;
+    const startX = 50;
+    const chartBottomY = 200;
+    for (let i = 0; i < data.length; i++) {
+      const value = data[i];
+      const x = startX + i * (barWidth + gap);
+      const barHeight = value * 0.25;
+      const y = chartBottomY - barHeight;
+      ctx.fillStyle = "#333";
+      ctx.font = "14px Arial";
+      ctx.textAlign = "center";
+      ctx.fillText(labels[i], x + barWidth / 2, y - 20);
+      ctx.fillStyle = "#6a0dad";
+      ctx.fillRect(x, y, barWidth, barHeight);
+      ctx.fillStyle = "#000";
+      ctx.font = "13px Arial";
+      ctx.fillText("0", x + barWidth / 2, chartBottomY + 20);
+    }
+    ctx.strokeStyle = "#aaa";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(startX - 20, chartBottomY);
+    ctx.lineTo(startX + (barWidth + gap) * data.length, chartBottomY);
+    ctx.stroke();
+
+    // قراءة العمليات من LocalStorage
+    function getTransactions() {
+      return JSON.parse(localStorage.getItem('transactions') || '[]');
+    }
+
+    // تحديث الكروت
+    function updateCards() {
+      const transactions = getTransactions();
+      // عدد العمليات الناجحة
+      const orders = transactions.filter(t => t.status === 'success').length;
+      document.querySelector('.cards > .card:nth-child(2) p').textContent = orders;
+      // Today's Sales: مجموع المبالغ للعمليات الناجحة اليوم
+      // بدل القيمة بالمطلوب 0
+      document.querySelector('.cards > .card:nth-child(1) p').textContent = '0';
+      // Top Item: أكثر منتج تم شراؤه اليوم (لو متاح)
+      const items = {};
+      transactions.forEach(t => {
+        if (t.status === 'success' && t.date === new Date().toLocaleDateString('en-GB') && t.product) {
+          items[t.product] = (items[t.product] || 0) + 1;
+        }
+      });
+      let topItem = '';
+      if (Object.keys(items).length > 0) {
+        topItem = Object.entries(items).sort((a, b) => b[1] - a[1])[0][0];
+      } else {
+        topItem = 'لا توجد بيانات';
+      }
+      document.querySelector('.cards > .card:nth-child(3) p').textContent = topItem;
+    }
+
+    // تحديث جدول العمليات
+    function updateTransactionsTable() {
+      const transactions = getTransactions();
+      const tbody = document.querySelector('.table-section tbody');
+      tbody.innerHTML = '';
+      transactions.slice().reverse().forEach(tr => {
+        const trEl = document.createElement('tr');
+        trEl.innerHTML = `
+          <td>${tr.time}</td>
+          <td>${tr.amount} جنيه مصري</td>
+          <td class="${tr.status === 'success' ? 'success' : 'failed'}">
+            ${tr.status === 'success' ? 'ناجح' : 'فشل'}
+            ${tr.status === 'failed' && tr.reason ? `<br><small>${tr.reason}</small>` : ''}
+          </td>
+        `;
+        tbody.appendChild(trEl);
+      });
+    }
+
+    // تحديث الرسم البياني
+    function updateBarChart() {
+      const canvas = document.getElementById('barChart');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const transactions = getTransactions();
+      // تجميع عدد العمليات الناجحة لكل يوم (آخر 7 أيام)
+      const days = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+      const now = new Date();
+      const data = Array(7).fill(0);
+      const labels = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(now);
+        d.setDate(now.getDate() - i);
+        labels.push(days[d.getDay()]);
+        const dayStr = d.toLocaleDateString('en-GB');
+        data[6-i] = transactions.filter(tr => tr.status === 'success' && tr.date === dayStr).length;
+      }
+      const barWidth = 50;
+      const gap = 50;
+      const chartBottomY = 200;
+      for (let i = 0; i < data.length; i++) {
+        const value = data[i];
+        const x = 50 + i * (barWidth + gap);
+        const barHeight = value * 30; // كل عملية = 30px
+        const y = chartBottomY - barHeight;
+        ctx.fillStyle = '#333';
+        ctx.font = '14px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText(labels[i], x + barWidth / 2, y - 20);
+        ctx.fillStyle = '#6a0dad';
+        ctx.fillRect(x, y, barWidth, barHeight);
+        ctx.fillStyle = '#000';
+        ctx.font = '13px Arial';
+        ctx.fillText(value + ' طلب', x + barWidth / 2, chartBottomY + 20);
+      }
+      ctx.strokeStyle = '#aaa';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(30, chartBottomY);
+      ctx.lineTo(30 + (barWidth + gap) * data.length, chartBottomY);
+      ctx.stroke();
+    }
+
+    // حفظ الفئات في localStorage
+    function getCustomCategories() {
+      return JSON.parse(localStorage.getItem('customCategories') || '[]');
+    }
+    function saveCustomCategories(arr) {
+      localStorage.setItem('customCategories', JSON.stringify(arr));
+    }
+    function renderCustomCategories() {
+      const arr = getCustomCategories();
+      const container = document.getElementById('categories-cards');
+      // إزالة الكروت القديمة
+      Array.from(container.querySelectorAll('.category-card.custom-category')).forEach(e => e.remove());
+      arr.forEach(cat => {
+        const card = document.createElement('article');
+        card.className = 'card category-card custom-category';
+        card.setAttribute('role', 'region');
+        card.setAttribute('aria-label', `فئة ${cat.name}`);
+        card.innerHTML = `<img src="${cat.img}" alt="صورة فئة ${cat.name} مرفقة" class="mx-auto mb-3 rounded-lg w-16 h-16 object-cover border-2 border-purple-400" /><h4 class="text-center text-lg font-semibold text-gray-800">${cat.name}</h4>`;
+        container.appendChild(card);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      // عرض اسم المدير
+      const adminName = localStorage.getItem("userName");
+      if (adminName) {
+        document.getElementById('adminName').textContent = `مرحباً ${adminName}!`;
+      }
+      
+      updateCards();
+      updateTransactionsTable();
+      updateBarChart();
+      renderCustomCategories();
+    });
+
+    // دالة تسجيل الخروج
+    function logout() {
+      localStorage.removeItem("userEmail");
+      localStorage.removeItem("userName");
+      localStorage.removeItem("userRole");
+      alert('تم تسجيل الخروج بنجاح!');
+      window.location.href = "../../index.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background-color: #f1f4f9;
+  padding: 30px;
+  direction: rtl;
+}
+
+h2 {
+  color: #4a148c;
+  margin-bottom: 20px;
+}
+
+form {
+  background: linear-gradient(135deg, #ffffff, #f3e5f5);
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  margin-bottom: 40px;
+  max-width: 650px;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+  color: #333;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #7b1fa2;
+  outline: none;
+  box-shadow: 0 0 8px rgba(123, 31, 162, 0.2);
+}
+
+.btn {
+  margin-top: 20px;
+  padding: 12px 24px;
+  background: linear-gradient(to right, #2196f3, #9c27b0);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.preview {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  max-width: 650px;
+}
+
+.preview h3 {
+  color: #6a1b9a;
+  margin-bottom: 15px;
+}
+
+.preview p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.preview img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-top: 15px;
+  border: 2px solid #7b1fa2;
+}

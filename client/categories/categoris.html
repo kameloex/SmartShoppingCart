@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>main categories</title>
+  <link rel="stylesheet" href="categoris.css">
+</head>
+<body>
+
+  <div class="bg-animation"></div> <!-- شكل خلفية متحرك -->
+
+    <!-- زر الصفحة الرئيسية -->
+  <a href="../Scanner/scanner.html" class="home-icon-btn" title="الرجوع إلى الصفحة الرئيسية">
+    <img src="https://cdn-icons-png.flaticon.com/512/25/25694.png" alt="Home Icon">
+  </a>
+
+  <header class="sticky-header">
+    <h1>استعرض أقسامنا المميزة</h1>
+  </header>
+
+  <section class="categories" id="categoriesContainer">
+    <div class="category-card fade-in">
+      <h2>📱 الكترونيات</h2>
+      <img src="img/الكترونيات.jpg" alt="">
+      <p class="offer">🔥 خصم 15% هذا الأسبوع</p>
+      <a href="Electronic.html" class="btn">عرض القسم</a>
+    </div>
+
+    <div class="category-card fade-in">
+      <h2>🥫 المعلبات</h2>
+      <img src="img/معلبات.jpg" alt="">
+      <p class="offer">🌟 عروض على المعلبات</p>
+      <a href="canned.html" class="btn">عرض القسم</a>
+    </div>
+
+    <div class="category-card fade-in">
+      <h2>🥤 المشروبات</h2>
+      <img src="img/مشروبات.jpg" alt="">
+      <p class="offer">💧 انتعش مع خصومات</p>
+      <a href="drinks.html" class="btn">عرض القسم</a>
+    </div>
+  </section>
+ 
+  <footer>
+    <p class="footer-text">© جميع الأقسام مصممة بعناية واحترافية لراحتك ✨</p>
+  </footer>
+
+  <script>
+    // تحميل الفئات الجديدة من localStorage
+    function loadNewCategories() {
+      const container = document.getElementById("categoriesContainer");
+      const storedCategories = JSON.parse(localStorage.getItem("clientCategories") || "[]");
+      
+      storedCategories.forEach((category, index) => {
+        const categoryCard = document.createElement("div");
+        categoryCard.className = "category-card fade-in";
+        categoryCard.style.animationDelay = `${(index + 3) * 0.3}s`; // تأخير للفئات الجديدة
+        
+        categoryCard.innerHTML = `
+          <h2>${category.name}</h2>
+          <img src="${category.imgSrc}" alt="">
+          <p class="offer">${category.offer || '🆕 قسم جديد'}</p>
+          <a href="empty-category.html" class="btn">عرض القسم</a>
+          <p style="color: #666; font-size: 14px; margin-top: 10px;">لا تتوفر منتجات حاليا في هذه الفئه</p>
+        `;
+        
+        container.appendChild(categoryCard);
+      });
+    }
+
+    // تحميل الفئات عند تحميل الصفحة
+    window.addEventListener('load', loadNewCategories);
+  </script>
+
+</body>
+</html>

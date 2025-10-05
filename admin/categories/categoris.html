@@ -1,0 +1,489 @@
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة الأقسام</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      color: #333;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(45deg, #2196f3, #9c27b0);
+      padding: 20px 30px;
+      color: white;
+      font-size: 18px;
+    }
+
+    .header-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: nowrap;
+      direction: rtl;
+    }
+
+    .header-title {
+      font-size: 26px;
+      margin: 0 auto;
+      text-align: center;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      position: relative;
+      width: 220px;
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 35px 10px 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      color: #333;
+      direction: rtl;
+    }
+
+    .search-icon {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      color: #888;
+      pointer-events: none;
+      font-size: 16px;
+    }
+
+    .spacer {
+      width: 220px;
+      flex-shrink: 0;
+    }
+
+    .main-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 30px;
+      flex-direction: row-reverse;
+    }
+
+    .left-side {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .right-side {
+      width: 900px;
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: flex-start;
+    }
+
+    .card {
+      background: white;
+      width: 280px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: box-shadow 0.3s ease;
+    }
+    .card:hover {
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      margin: 10px 0 5px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #222;
+    }
+
+    .offer {
+      background: #0277bd;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      margin: 8px 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .card a {
+      background: linear-gradient(45deg, #2196f3, #9c27b0);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 8px;
+      transition: background 0.3s ease;
+    }
+    .card a:hover {
+      background: linear-gradient(45deg, #1769aa, #7b1fa2);
+    }
+
+    .delete-btn {
+      margin-top: 10px;
+      background-color: #f44336;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    .delete-btn:hover {
+      background-color: #b71c1c;
+    }
+
+    .form-box {
+      background: white;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 20px;
+      width: 280px;
+      height: 405px;
+      font-size: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .form-titel {
+      color: #2196f3;
+      font-weight: 700;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .form-box input[type="text"],
+    .form-box input[type="file"] {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      height: 50px;
+      font-size: 1rem;
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+      color: #2196f3;
+      font-size: 18px;
+    }
+
+    .form-box button {
+      background: linear-gradient(45deg, #2196f3, #9c27b0);
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 700;
+      transition: background 0.3s ease;
+    }
+    .form-box button:hover {
+      background: linear-gradient(45deg, #1769aa, #7b1fa2);
+    }
+
+    /* ✅ رسبونسيف */
+    @media (max-width: 992px) {
+      .main-content {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .left-side {
+        width: 100% !important;
+        order: -1; /* يظهر فوق */
+        margin-bottom: 20px;
+      }
+
+      .right-side {
+        width: 100% !important;
+      }
+
+      .form-box {
+        width: 100% !important;
+        height: auto;
+        position: static;
+        margin-bottom: 20px;
+      }
+
+      .card {
+        width: 100%;
+      }
+
+      .header-wrapper {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .spacer {
+        display: none;
+      }
+    }
+
+    .home-icon {
+      cursor: pointer;
+      font-size: 22px;
+      color: white;
+      flex-shrink: 0;
+      transition: color 0.3s ease;
+      order: 3;
+      margin-left: 0;
+      margin-right: 0;
+    }
+    .home-icon:hover {
+      color: #bb86fc;
+    }
+  </style>
+</head>
+<body>
+
+ <header>
+  <div class="header-wrapper">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ابحث عن قسم..." oninput="filterCategories()" />
+      <i class="fa fa-search search-icon"></i>
+    </div>
+    <h1 class="header-title">إدارة الأقسام</h1>
+    <div class="spacer"></div>
+    <i class="fas fa-home home-icon" title="العودة للصفحة السابقة" onclick="goBack()"></i>
+  </div>
+</header>
+<div class="main-content">
+  <div class="right-side">
+    <div class="categories" id="categoriesContainer"></div>
+  </div>
+
+  <div class="left-side">
+    <div class="form-box">
+      <h3 class="form-titel">إضافة قسم جديد</h3>
+      <label for="categoryName">اسم القسم</label>
+      <input type="text" id="categoryName" placeholder="اسم القسم" />
+      <label for="categoryImage">📷 صوره القسم</label>
+      <input type="file" id="categoryImage" accept="image/*" />
+      <button onclick="addCategory()">إضافة القسم</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function goBack() {
+    if (document.referrer) {
+      window.history.back();
+    } else {
+      // If no referrer, fallback to homepage or another page
+      window.location.href = "../Dashpord/index.html";
+    }
+  }
+
+  const container = document.getElementById("categoriesContainer");
+
+  const fixedCategories = [
+    { name: "📱 الكترونيات", imgSrc: "img/الكترونيات.jpg", offer: "🔵 خصم %15 هذا الأسبوع", link: "Electronic.html" },
+    { name: "🥫 المعلبات", imgSrc: "img/معلبات.jpg", offer: "🌟 عروض على المعلبات", link: "canned.html" },
+    { name: "🥤 المشروبات", imgSrc: "img/مشروبات.jpg", offer: "💧 انتعش مع خصومات", link: "drinks.html" }
+  ];
+
+  function createCard(name, imgSrc, offer = '', link = 'section.html', allowDelete = true) {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = name;
+    card.appendChild(title);
+
+    const img = document.createElement("img");
+    img.src = imgSrc;
+    img.alt = `صورة توضيحية لقسم ${name}`;
+    card.appendChild(img);
+
+    if (offer) {
+      const offerEl = document.createElement("div");
+      offerEl.className = "offer";
+      offerEl.textContent = offer;
+      card.appendChild(offerEl);
+    }
+
+    const linkEl = document.createElement("a");
+    linkEl.href = link;
+    linkEl.textContent = "عرض القسم";
+    linkEl.target = "_blank";
+    card.appendChild(linkEl);
+
+    if (allowDelete) {
+      const delBtn = document.createElement("button");
+      delBtn.className = "delete-btn";
+      delBtn.textContent = "حذف";
+      delBtn.onclick = () => {
+        card.remove();
+        saveToStorage();
+      };
+      card.appendChild(delBtn);
+    }
+
+    container.appendChild(card);
+  }
+
+  function addCategory() {
+    const nameInput = document.getElementById("categoryName");
+    const imageInput = document.getElementById("categoryImage");
+    const name = nameInput.value.trim();
+    const file = imageInput.files[0];
+    if (!name || !file) {
+      alert("ادخل اسم القسم واختر صورة.");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      createCard(name, e.target.result, '', 'section.html', true);
+      saveToStorage();
+      nameInput.value = "";
+      imageInput.value = "";
+      
+      // رسالة تأكيد إضافة الفئة
+      showSuccessMessage("تم إضافة الفئة بنجاح! ✅");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function showSuccessMessage(message) {
+    // إنشاء عنصر الرسالة
+    const messageDiv = document.createElement("div");
+    messageDiv.style.cssText = `
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: linear-gradient(45deg, #4CAF50, #45a049);
+      color: white;
+      padding: 15px 25px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      animation: slideIn 0.5s ease;
+    `;
+    messageDiv.textContent = message;
+    
+    // إضافة CSS للحركة
+    const style = document.createElement("style");
+    style.textContent = `
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+      @keyframes slideOut {
+        from {
+          transform: translateX(0);
+          opacity: 1;
+        }
+        to {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+    
+    document.body.appendChild(messageDiv);
+    
+    // إزالة الرسالة بعد 3 ثواني
+    setTimeout(() => {
+      messageDiv.style.animation = "slideOut 0.5s ease";
+      setTimeout(() => {
+        document.body.removeChild(messageDiv);
+      }, 500);
+    }, 3000);
+  }
+  function saveToStorage() {
+    const data = [];
+    const cards = container.querySelectorAll(".card");
+    cards.forEach(card => {
+      const name = card.querySelector("h3").textContent;
+      const img = card.querySelector("img").src;
+      const offer = card.querySelector(".offer")?.textContent || '';
+      const link = card.querySelector("a")?.href || 'section.html';
+      const isFixed = fixedCategories.some(c => c.name === name);
+      if (!isFixed) {
+        data.push({ name, imgSrc: img, offer, link });
+      }
+    });
+    localStorage.setItem("categories", JSON.stringify(data));
+    // حفظ الفئات للكلاينت أيضاً
+    localStorage.setItem("clientCategories", JSON.stringify(data));
+  }
+
+  function loadFromStorage() {
+    fixedCategories.forEach(cat => createCard(cat.name, cat.imgSrc, cat.offer, cat.link, true));
+    const stored = JSON.parse(localStorage.getItem("categories") || "[]");
+    stored.forEach(cat => createCard(cat.name, cat.imgSrc, cat.offer, cat.link, true));
+  }
+
+  function filterCategories() {
+    const searchValue = document.getElementById("searchInput").value.toLowerCase();
+    const cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+      const title = card.querySelector("h3").textContent.toLowerCase();
+      card.style.display = title.includes(searchValue) ? "flex" : "none";
+    });
+  }
+
+  window.onload = loadFromStorage;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,294 @@
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Offers Page</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f8f8;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      direction: ltr;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    header.offers-header {
+      width: 85%;
+      max-width: 1200px;
+      margin: 20px auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 80px;
+      background: linear-gradient(45deg, #2196f3, #9c27b0);
+      border-radius: 20px;
+      box-sizing: border-box;
+    }
+
+    button.home-btn {
+      position: absolute;
+      left: 15px;
+      background: transparent;
+      border: none;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.3s;
+    }
+
+    button.home-btn:hover,
+    button.home-btn:focus {
+      color: #ddd;
+      outline: none;
+    }
+
+    .offers_title {
+      color: white;
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0;
+      user-select: none;
+    }
+
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 10px;
+      row-gap: 10px;
+      padding: 10px;
+      max-width: 1200px;
+      margin: 0 auto 40px auto;
+      box-sizing: border-box;
+    }
+
+    .product-card {
+      width: 100%;
+      max-width: none;
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 15px;
+      padding: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    .product-card:hover {
+      transform: scale(1.03);
+    }
+
+    .image-wrapper {
+      position: relative;
+    }
+
+    .image-wrapper img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .discount {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: linear-gradient(45deg, #2196f3, #9c27b0);
+      color: #f8f8f8;
+      padding: 5px 10px;
+      font-size: 13px;
+      border-radius: 5px;
+      z-index: 1;
+      font-weight: bold;
+    }
+
+    .product-card h2 {
+      font-size: 20px;
+      margin: 10px 0 5px;
+      color: #444;
+    }
+
+    .price {
+      margin: 10px 0;
+    }
+
+    .old {
+      text-decoration: line-through;
+      color: rgb(92, 71, 180);
+      margin-right: 10px;
+    }
+
+    .new {
+      color: #2196f3;
+      font-weight: bold;
+    }
+
+    button {
+      background: linear-gradient(45deg, #2196f3, #9c27b0);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+
+    button:hover,
+    button:focus {
+      background: linear-gradient(45deg, #1e40af, #7e22ce);
+      outline: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      .offers-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      header.offers-header {
+        height: 70px;
+      }
+      button.home-btn {
+        font-size: 20px;
+        left: 10px;
+        padding: 8px 12px;
+      }
+      .offers_title {
+        font-size: 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .offers-grid {
+        grid-template-columns: 1fr;
+      }
+      header.offers-header {
+        height: 60px;
+      }
+      button.home-btn {
+        font-size: 18px;
+        left: 8px;
+        padding: 6px 10px;
+      }
+      .offers_title {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="offers-header" role="banner">
+    <button aria-label="Go to home page" class="home-btn" type="button" onclick="window.location.href='../Scanner/scanner.html'">
+      <i class="fas fa-home" aria-hidden="true"></i>
+    </button>
+    <h1 class="offers_title" aria-label="Available Offers">Available Offers</h1>
+  </header>
+
+  <div class="offers-grid" role="main">
+    <!-- Product 1 -->
+    <div class="product-card">
+      <div class="image-wrapper">
+        <span class="discount">33% OFF</span>
+        <img src="images/product 1.jpg" alt="Container of creamy yoghurt with a spoon on a wooden table" />
+      </div>
+      <h2>yoghurt</h2>
+      <p class="price"><span class="old">EGP 150</span> <span class="new">100EGP</span></p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <div class="image-wrapper">
+        <span class="discount">40% OFF</span>
+        <img src="images/product 2.jpg" alt="Fresh ripe red tomatoes on the vine in a basket" />
+      </div>
+      <h2>Tomatoes</h2>
+      <p class="price"><span class="old">EGP 50</span> <span class="new">30EGP</span></p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <div class="image-wrapper">
+        <span class="discount">1% OFF</span>
+        <img src="images/product 3.jpg" alt="Benecol cholesterol-lowering spread tub on a kitchen counter" />
+      </div>
+      <h2>Benecol</h2>
+      <p class="price"><span class="old">EGP 100</span> <span class="new">99EGP</span></p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card">
+      <div class="image-wrapper">
+        <span class="discount">50% OFF</span>
+        <img src="images/product 4.jpg" alt="Geleto ice cream tubs stacked with colorful flavors" />
+      </div>
+      <h2>Geleto</h2>
+      <p class="price"><span class="old">EGP 200</span> <span class="new">100EGP</span></p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product-card">
+      <div class="image-wrapper">
+        <span class="discount">33% OFF</span>
+        <img src="images/product 5.jpg" alt="Dairy Milk chocolate bar on a wooden surface" />
+      </div>
+      <h2>Dairy Milk</h2>
+      <p class="price"><span class="old">EGP 150</span> <span class="new">100EGP</span></p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product-card">
+      <div class="image-wrapper">
+        <span class="discount">8% OFF</span>
+        <img src="images/product 6.jpg" alt="A carton of fresh brown eggs on a kitchen counter" />
+      </div>
+      <h2>Eggs</h2>
+      <p class="price"><span class="old">EGP 130</span> <span class="new">120EGP</span></p>
+      <button>Add to Cart</button>
+    </div>
+  </div>
+
+  <script>
+    function getCurrentUserEmail() {
+      return localStorage.getItem("userEmail") || "";
+    }
+    document.querySelectorAll(".product-card").forEach(function (card) {
+      card.querySelector("button").onclick = function () {
+        const name = card.querySelector("h2").innerText.trim();
+        const price = parseFloat(
+          card.querySelector(".price .new").innerText.replace(/[^\d.]/g, "")
+        );
+        let image = card.querySelector("img").getAttribute("src");
+        if (image.startsWith("images/")) {
+          image = "../Offers/" + image;
+        }
+        const userEmail = getCurrentUserEmail();
+        const cartKey = "cartItems_" + userEmail;
+        let cartItems = JSON.parse(localStorage.getItem(cartKey) || "[]");
+        const existing = cartItems.find((item) => item.name === name);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cartItems.push({ name, price, image, qty: 1 });
+        }
+        localStorage.setItem(cartKey, JSON.stringify(cartItems));
+        alert("تمت إضافة المنتج للعربة!");
+      };
+    });
+  </script>
+</body>
+</html>

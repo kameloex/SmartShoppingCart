@@ -1,0 +1,607 @@
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>إدارة المنتجات</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      margin: 0;
+      min-height: 100vh;
+      color: #333;
+      direction: rtl;
+    }
+    .dashboard-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      min-height: 100vh;
+      background: transparent;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      overflow: hidden;
+      direction: rtl;
+    }
+    aside.sidebar {
+      width: 250px;
+      background: #fff;
+      padding: 30px 25px;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #e0e0e0;
+      border-radius: 16px 0 0 16px;
+      box-shadow: 4px 0 12px rgba(150, 90, 220, 0.2);
+      flex-shrink: 0;
+    }
+    .sidebar-header h3 {
+      font-size: 2em;
+      font-weight: 700;
+      color: #6a0dad;
+      text-align: center;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    nav.sidebar-nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    nav.sidebar-nav li {
+      margin: 0;
+    }
+    nav.sidebar-nav a.nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #333;
+      text-decoration: none;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+      justify-content: flex-start;
+    }
+    nav.sidebar-nav a.nav-item i {
+      font-size: 1.2em;
+      color: #6a0dad;
+      order: 0;
+      margin-left: 10px;
+      margin-right: 0;
+    }
+    nav.sidebar-nav a.nav-item span {
+      order: 1;
+    }
+    nav.sidebar-nav a.nav-item:hover {
+      background-color: #6a0dad;
+      color: #fff;
+      transform: translateX(5px);
+    }
+    nav.sidebar-nav a.nav-item:hover i {
+      color: #fff;
+    }
+    nav.sidebar-nav a.nav-item.active {
+      background-color: #6a0dad;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(106, 13, 173, 0.3);
+      transform: translateX(5px);
+    }
+    nav.sidebar-nav a.nav-item.active i {
+      color: #fff;
+    }
+    main.main-content {
+      flex-grow: 1;
+      background: #fff;
+      border-radius: 0 16px 16px 0;
+      padding: 40px 35px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      overflow-x: auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    main.main-content h2 {
+      font-size: 2.2em;
+      font-weight: 700;
+      color: #333;
+      text-align: center;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      background: #fff;
+    }
+    thead tr {
+      background: linear-gradient(45deg, #2196f3, #9c27b0);
+      color: #fff;
+    }
+    thead th {
+      padding: 15px;
+      font-weight: 600;
+      text-align: center;
+    }
+    tbody tr {
+      border-bottom: 1px solid #eee;
+      transition: background-color 0.2s ease;
+    }
+    tbody tr:hover {
+      background-color: #f9f9f9;
+    }
+    tbody td {
+      padding: 15px;
+      text-align: center;
+      font-weight: 500;
+      vertical-align: middle;
+    }
+    tbody td:nth-child(2) {
+      color: #2196f3;
+      font-weight: 700;
+    }
+    tbody td:nth-child(3) span {
+      background: linear-gradient(45deg, #e3f2fd, #bbdefb);
+      color: #1976d2;
+      padding: 5px 12px;
+      border-radius: 15px;
+      font-size: 0.9em;
+      font-weight: 500;
+      display: inline-block;
+    }
+    tbody td:last-child button {
+      margin-left: 5px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.3s ease;
+      color: #fff;
+    }
+    tbody td:last-child button.edit-btn {
+      background-color: #28a745;
+    }
+    tbody td:last-child button.edit-btn:hover {
+      background-color: #218838;
+    }
+    tbody td:last-child button.delete-btn {
+      background-color: #dc3545;
+    }
+    tbody td:last-child button.delete-btn:hover {
+      background-color: #c82333;
+    }
+    /* Modal */
+    #edit-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.5);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      direction: rtl;
+      padding: 15px;
+    }
+    #edit-modal .modal-content {
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px 25px;
+      max-width: 450px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    #edit-modal h3 {
+      color: #6a0dad;
+      font-size: 1.5em;
+      font-weight: 700;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+    #edit-modal form > div {
+      margin-bottom: 20px;
+    }
+    #edit-modal label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 600;
+      font-size: 1em;
+    }
+    #edit-modal input[type="text"],
+    #edit-modal input[type="number"],
+    #edit-modal select {
+      width: 100%;
+      height: 45px;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      box-sizing: border-box;
+      transition: border-color 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+    #edit-modal input[type="text"]:focus,
+    #edit-modal input[type="number"]:focus,
+    #edit-modal select:focus {
+      border-color: #6a0dad;
+      outline: none;
+    }
+    #edit-modal .buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+    }
+    #edit-modal button {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      color: #fff;
+      transition: background-color 0.3s ease;
+      flex: 1 1 auto;
+      min-width: 120px;
+    }
+    #edit-modal button.cancel-btn {
+      background: #6c757d;
+    }
+    #edit-modal button.cancel-btn:hover {
+      background: #5a6268;
+    }
+    #edit-modal button.save-btn {
+      background: #28a745;
+    }
+    #edit-modal button.save-btn:hover {
+      background: #218838;
+    }
+    @media (max-width: 1024px) {
+      .dashboard-container {
+        max-width: 100%;
+      }
+      main.main-content {
+        padding: 30px 20px;
+      }
+      aside.sidebar {
+        width: 220px;
+        padding: 25px 20px;
+      }
+    }
+    @media (max-width: 768px) {
+      .dashboard-container {
+        flex-direction: column;
+        min-height: auto;
+      }
+      aside.sidebar {
+        width: 100%;
+        height: auto;
+        border-radius: 16px 16px 0 0;
+        box-shadow: none;
+        padding: 15px 20px;
+        flex-direction: row;
+        justify-content: space-around;
+        border-right: none;
+        border-bottom: 1px solid #e0e0e0;
+      }
+      .sidebar-header {
+        display: none;
+      }
+      nav.sidebar-nav ul {
+        flex-direction: row;
+        gap: 15px;
+        justify-content: center;
+      }
+      nav.sidebar-nav a.nav-item {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+        justify-content: center;
+      }
+      nav.sidebar-nav a.nav-item i {
+        margin-right: 0;
+        margin-left: 6px;
+        order: 0;
+      }
+      nav.sidebar-nav a.nav-item span {
+        order: 1;
+      }
+      main.main-content {
+        border-radius: 0 0 16px 16px;
+        margin-top: 0;
+        min-height: auto;
+        padding: 20px 15px;
+      }
+      table {
+        font-size: 0.9rem;
+      }
+      #edit-modal .modal-content {
+        max-width: 100%;
+        padding: 20px 15px;
+      }
+    }
+    @media (max-width: 400px) {
+      #edit-modal button {
+        font-size: 13px;
+        padding: 10px 16px;
+        min-width: 100px;
+      }
+      main.main-content h2 {
+        font-size: 1.8em;
+      }
+      table thead th, table tbody td {
+        padding: 10px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container" dir="rtl" lang="ar">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="القائمة الجانبية">
+      <div class="sidebar-header">
+        <h3>لوحة التحكم</h3>
+      </div>
+      <nav class="sidebar-nav" aria-label="روابط التنقل">
+        <ul>
+          <li><a href="Dashpord/index.html" class="nav-item"><i class="fas fa-th-large"></i><span>لوحة التحكم</span></a></li>
+          <li><a href="add_product_page (1)/add-product.html" class="nav-item"><i class="fas fa-plus-circle"></i><span>إضافة أو تعديل</span></a></li>
+          <li><a href="products.html" class="nav-item active"><i class="fas fa-box"></i><span>المنتجات</span></a></li>
+          <li><a href="categories/categoris.html" class="nav-item"><i class="fas fa-tags"></i><span>الفئات</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="main-content" role="main" aria-label="محتوى إدارة المنتجات">
+      <h2>إدارة المنتجات</h2>
+      <table aria-describedby="products-table-body">
+        <thead>
+          <tr>
+            <th scope="col">الاسم</th>
+            <th scope="col">السعر</th>
+            <th scope="col">الفئة</th>
+            <th scope="col">الكمية</th>
+            <th scope="col">الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="products-table-body">
+          <!-- سيتم تعبئته ديناميكياً -->
+        </tbody>
+      </table>
+      <!-- نافذة التعديل المنبثقة -->
+      <div id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+        <div class="modal-content">
+          <h3 id="edit-modal-title">تعديل المنتج</h3>
+          <form id="edit-form" novalidate>
+            <input type="hidden" id="edit-index" />
+            <div>
+              <label for="edit-name">اسم المنتج</label>
+              <input type="text" id="edit-name" required autocomplete="off" />
+            </div>
+            <div>
+              <label for="edit-price">السعر</label>
+              <input type="number" id="edit-price" step="0.01" required autocomplete="off" />
+            </div>
+            <div>
+              <label for="edit-category">الفئة</label>
+              <select id="edit-category" required></select>
+            </div>
+            <div>
+              <label for="edit-quantity">الكمية</label>
+              <input type="number" id="edit-quantity" required autocomplete="off" />
+            </div>
+            <div class="buttons">
+              <button type="button" class="cancel-btn" onclick="closeEditModal()">إلغاء</button>
+              <button type="submit" class="save-btn">حفظ التغييرات</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    // جلب المنتجات من localStorage
+    function getProducts() {
+      return JSON.parse(localStorage.getItem('products') || '[]');
+    }
+    function saveProducts(products) {
+      localStorage.setItem('products', JSON.stringify(products));
+      // تحديث المنتجات في Client
+      localStorage.setItem('clientProducts', JSON.stringify(products));
+    }
+    // جلب الفئات
+    function getCategories() {
+      // جلب الفئات من localStorage المحدثة
+      const categories = JSON.parse(localStorage.getItem('clientCategories') || '[]');
+      if (categories.length > 0) {
+        return categories;
+      }
+      // إذا لم توجد فئات محدثة، استخدم الفئات الافتراضية
+      return ['معلبات', 'مشروبات', 'إلكترونيات'];
+    }
+    
+    // حذف منتج
+    function deleteProduct(idx) {
+      if (confirm('هل أنت متأكد من حذف هذا المنتج؟')) {
+        const products = getProducts();
+        products.splice(idx, 1);
+        saveProducts(products);
+        renderProducts();
+      }
+    }
+    
+    // عرض المنتجات في الجدول
+    function renderProducts() {
+      const products = getProducts();
+      const tbody = document.getElementById('products-table-body');
+      tbody.innerHTML = '';
+      products.forEach((prod, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${prod.name}</td>
+          <td>${prod.price} EGP</td>
+          <td><span>${prod.category}</span></td>
+          <td>${prod.quantity}</td>
+          <td>
+            <button onclick="openEditModal(${idx})" class="edit-btn" aria-label="تعديل ${prod.name}"><i class="fas fa-edit"></i> تعديل</button>
+            <button onclick="deleteProduct(${idx})" class="delete-btn" aria-label="حذف ${prod.name}"><i class="fas fa-trash"></i> حذف</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+    // فتح نافذة التعديل
+    function openEditModal(idx) {
+      const products = getProducts();
+      const prod = products[idx];
+      document.getElementById('edit-index').value = idx;
+      document.getElementById('edit-name').value = prod.name;
+      document.getElementById('edit-price').value = prod.price;
+      document.getElementById('edit-quantity').value = prod.quantity;
+      // تعبئة الفئات
+      const categories = getCategories();
+      const select = document.getElementById('edit-category');
+      select.innerHTML = '';
+      categories.forEach(cat => {
+        const option = document.createElement('option');
+        option.value = cat;
+        option.textContent = cat;
+        if (cat === prod.category) option.selected = true;
+        select.appendChild(option);
+      });
+      document.getElementById('edit-modal').style.display = 'flex';
+      
+      // تحديث الكاتيجوري في Client
+      localStorage.setItem('clientCategories', JSON.stringify(categories));
+      
+      // تحديث تفاصيل الكاتيجوري في Client
+      const categoryDetails = {};
+      categories.forEach(cat => {
+        categoryDetails[cat] = {
+          name: cat,
+          image: 'img/default.jpg',
+          offer: '',
+          link: '#'
+        };
+      });
+      localStorage.setItem('clientCategoryDetails', JSON.stringify(categoryDetails));
+      
+      // تحديث المنتجات في Client
+      localStorage.setItem('clientProducts', JSON.stringify(products));
+    }
+    function closeEditModal() {
+      document.getElementById('edit-modal').style.display = 'none';
+    }
+    // حفظ التعديلات
+    document.getElementById('edit-form').onsubmit = function(e) {
+      e.preventDefault();
+      const idx = +document.getElementById('edit-index').value;
+      const products = getProducts();
+      products[idx] = {
+        name: document.getElementById('edit-name').value,
+        price: document.getElementById('edit-price').value,
+        category: document.getElementById('edit-category').value,
+        quantity: document.getElementById('edit-quantity').value
+      };
+      saveProducts(products);
+      closeEditModal();
+      renderProducts();
+      
+      // تحديث الكاتيجوري في Client
+      const categories = getCategories();
+      localStorage.setItem('clientCategories', JSON.stringify(categories));
+      
+      // تحديث تفاصيل الكاتيجوري في Client
+      const categoryDetails = {};
+      categories.forEach(cat => {
+        categoryDetails[cat] = {
+          name: cat,
+          image: 'img/default.jpg',
+          offer: '',
+          link: '#'
+        };
+      });
+      localStorage.setItem('clientCategoryDetails', JSON.stringify(categoryDetails));
+      
+      // تحديث المنتجات في Client
+      localStorage.setItem('clientProducts', JSON.stringify(products));
+    };
+    
+    // عند تحميل الصفحة
+    window.onload = function() {
+      // إضافة منتجات ثابتة إذا لم تكن موجودة (بدون ملابس وأثاث)
+      const defaultProducts = [
+        { name: 'تونة معلبة', price: '15.00', category: 'معلبات', quantity: '50' },
+        { name: 'فول معلب', price: '8.00', category: 'معلبات', quantity: '30' },
+        { name: 'مكرونة', price: '12.00', category: 'معلبات', quantity: '40' },
+        { name: 'كوكا كولا', price: '5.00', category: 'مشروبات', quantity: '100' },
+        { name: 'بيبسي', price: '5.00', category: 'مشروبات', quantity: '80' },
+        { name: 'عصير برتقال', price: '8.00', category: 'مشروبات', quantity: '60' },
+        { name: 'هاتف ذكي', price: '1500.00', category: 'إلكترونيات', quantity: '10' },
+        { name: 'لابتوب', price: '3000.00', category: 'إلكترونيات', quantity: '5' },
+        { name: 'سماعات', price: '200.00', category: 'إلكترونيات', quantity: '25' }
+      ];
+      
+      const existingProducts = getProducts();
+      let productsUpdated = false;
+      
+      // إزالة المنتجات التي تنتمي لفئات "الملابس" و "الأثاث"
+      const filteredProducts = existingProducts.filter(prod => 
+        prod.category !== 'ملابس' && prod.category !== 'أثاث'
+      );
+      
+      if (filteredProducts.length !== existingProducts.length) {
+        existingProducts.length = 0;
+        existingProducts.push(...filteredProducts);
+        productsUpdated = true;
+      }
+      
+      defaultProducts.forEach(prod => {
+        const exists = existingProducts.some(existing => existing.name === prod.name);
+        if (!exists) {
+          existingProducts.push(prod);
+          productsUpdated = true;
+        }
+      });
+      
+      if (productsUpdated) {
+        saveProducts(existingProducts);
+      }
+      
+      renderProducts();
+      
+      // تحديث المنتجات في Client
+      localStorage.setItem('clientProducts', JSON.stringify(existingProducts));
+      
+      // تحديث الكاتيجوري في Client
+      const categories = getCategories();
+      localStorage.setItem('clientCategories', JSON.stringify(categories));
+      
+      // تحديث تفاصيل الكاتيجوري في Client
+      const categoryDetails = {};
+      categories.forEach(cat => {
+        categoryDetails[cat] = {
+          name: cat,
+          image: 'img/default.jpg',
+          offer: '',
+          link: '#'
+        };
+      });
+      localStorage.setItem('clientCategoryDetails', JSON.stringify(categoryDetails));
+    };
+  </script>
+</body>
+</html>

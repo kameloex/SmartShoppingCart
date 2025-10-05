@@ -1,0 +1,436 @@
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>scanner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+  />
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      background-color: #f7f9fc;
+    }
+    /* Custom gradient for buttons */
+    .btn-gradient {
+      background: linear-gradient(45deg, #2196f3, #9c27b0);
+    }
+    .btn-gradient:hover {
+      opacity: 0.9;
+    }
+    .btn-gradient-dark {
+      background: linear-gradient(45deg, #1e88e5, #8e24aa);
+    }
+    .btn-gradient-dark:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body class="flex min-h-screen bg-[#f7f9fc]">
+  <!-- Sidebar Dashboard -->
+  <nav
+    class="flex flex-col bg-gradient-to-b from-white to-purple-100 shadow-lg rounded-tr-3xl rounded-br-3xl sticky top-0 h-screen w-64 p-6 overflow-y-auto transition-all duration-300 ease-in-out"
+    id="sidebar"
+  >
+    <div class="mb-10 flex justify-center">
+      <h1 class="text-2xl font-extrabold text-purple-800">لوحة التحكم</h1>
+    </div>
+    <ul class="flex flex-col gap-3">
+      <li>
+        <a
+          href="scanner.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gradient-to-r hover:from-purple-600 hover:to-blue-500 hover:text-white transition"
+          ><i class="fas fa-home w-5"></i> الرئيسية</a
+        >
+      </li>
+      <li>
+        <a
+          href="../Profile/profile.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gradient-to-r hover:from-purple-600 hover:to-blue-500 hover:text-white transition"
+          ><i class="fas fa-user w-5"></i> الملف الشخصي</a
+        >
+      </li>
+      <li>
+        <a
+          href="../Payment/payment.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gradient-to-r hover:from-purple-600 hover:to-blue-500 hover:text-white transition"
+          ><i class="fas fa-credit-card w-5"></i> الدفع</a
+        >
+      </li>
+      <li>
+        <a
+          href="../Scanner/../Offers/offers.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gradient-to-r hover:from-purple-600 hover:to-blue-500 hover:text-white transition"
+          ><i class="fas fa-tags w-5"></i> العروض</a
+        >
+      </li>
+      <li>
+        <a
+          href="../Scanner/../categories/categoris.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gradient-to-r hover:from-purple-600 hover:to-blue-500 hover:text-white transition"
+          ><i class="fas fa-th-large w-5"></i> التصنيفات</a
+        >
+      </li>
+      <li>
+        <a
+          href="../Logout/logout-succsess.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gradient-to-r hover:from-purple-600 hover:to-blue-500 hover:text-white transition"
+          ><i class="fas fa-sign-out-alt w-5"></i> تسجيل الخروج</a
+        >
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 overflow-auto">
+    <div class="max-w-4xl mx-auto">
+      <div class="mb-8">
+        <div class="flex justify-center">
+          <div class="w-full max-w-md flex gap-3">
+            <input
+              type="text"
+              id="scanInput"
+              placeholder="امسح أو أدخل كود المنتج..."
+              class="flex-1 rounded-xl border border-gray-300 px-4 py-3 text-lg outline-none focus:ring-2 focus:ring-[#2196f3] transition"
+              autofocus
+            />
+            <button
+              onclick="scanProduct()"
+              class="btn-gradient rounded-xl px-6 py-3 text-white font-bold text-lg transition"
+            >
+              إضافة
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="bg-white rounded-3xl shadow-lg p-8 border border-gray-100 max-w-full"
+      >
+        <h2
+          class="text-center text-3xl font-extrabold text-gray-800 mb-8 drop-shadow-sm"
+        >
+          محتويات العربة
+        </h2>
+        <div
+          class="grid grid-cols-[1fr_2fr_1fr_1fr_1.5fr] gap-4 text-center font-semibold text-gray-600 border-b-2 border-gray-300 pb-3"
+        >
+          <div>الصورة</div>
+          <div>اسم المنتج</div>
+          <div>العدد</div>
+          <div>السعر</div>
+          <div>التحكم</div>
+        </div>
+        <div id="cartRows" class="divide-y divide-gray-200"></div>
+        <div
+          class="text-left text-xl font-bold text-gray-800 mt-6 pl-12"
+        >
+          الإجمالي: <span id="total">0</span> ج.م
+        </div>
+        <a
+          href="../Payment/payment.html"
+          id="checkoutBtn"
+          class="btn-gradient block w-64 mx-auto mt-10 py-4 text-center text-white font-extrabold text-lg rounded-3xl shadow-lg hover:opacity-90 transition"
+          >تابع الدفع</a
+        >
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // منتجات تجريبية (يمكنك ربطها بقاعدة بيانات أو API لاحقاً)
+    const products = [
+      {
+        code: '6221333002767',
+        name: 'شيبسي بالجبنة',
+        price: 20,
+        image:
+          'images/R (1).jpeg',
+      },
+      {
+        code: '6225000467224',
+        name: 'زجاجة مياه ',
+        price: 10,
+        image:
+          'images/مياه.jpeg',
+      },
+      {
+        code: '6221333002811',
+        name: 'شيبسي بالشطة و الليمون',
+        price: 20,
+        image:
+          'images/download.jpeg',
+      },
+      {
+        code: '6223001366645',
+        name: 'ستينج',
+        price: 17,
+        image:
+          'images/ستينج.jpg"',
+      },
+      {
+        code: '6222009525757',
+        name: 'Lambada',
+        price: 10,
+        image:
+          'images/1.png',
+      },
+      {
+        code: '6224009210855',
+        name: 'جبنه رودس',
+        price: 12,
+        image:
+          'images/download (1).jpeg',
+      },
+      {
+        code: '6221007034933',
+        name: 'كوفي ميكس',
+        price: 7,
+        image:
+          'images/download (2).jpeg',
+      },
+      {
+        code: '6224008033080',
+        name: 'كنز BIG',
+        price: 15,
+        image:
+          'images/OIP.webp',
+      },
+      {
+        code: '5449000321602',
+        name: 'كنز Schweppes',
+        price: 15,
+        image:
+          'images/R.jpeg',
+      },
+      {
+        code: '5449000255600',
+        name: 'كنز Schweppes',
+        price: 15,
+        image:
+          'images/images-13.jpeg',
+      },
+      {
+        code: '6223000082201',
+        name: 'كنز Fayrouz',
+        price: 15,
+        image:
+          'images/Screenshot_٢٠٢٣-٠٧-١٠-١٥-٤١-٢٣-٣٨١-edit_com.google.android.googlequicksearchbox.webp',
+      },
+      {
+        code: '5449000043429',
+        name: 'كنز Sprite',
+        price: 15,
+        image:
+          'images/Sprite-330ml-768x768.webp',
+      },
+       {
+        code: '6221134000108',
+        name: 'شكولاته Flutes',
+        price: 15,
+        image:
+          'images/OIP (3).webp',
+      }
+      
+    ];
+
+    function getCurrentUserEmail() {
+      return localStorage.getItem('userEmail') || '';
+    }
+    function getCartKey() {
+      return 'cartItems_' + getCurrentUserEmail();
+    }
+    function getCartTotalKey() {
+      return 'cart_total_' + getCurrentUserEmail();
+    }
+
+    function scanProduct() {
+      const code = document.getElementById('scanInput').value.trim();
+      if (!code) return;
+      const product = products.find((p) => p.code === code);
+      if (!product) {
+        alert('المنتج غير موجود!');
+        return;
+      }
+      let cartItems = JSON.parse(localStorage.getItem(getCartKey()) || '[]');
+      const existingIndex = cartItems.findIndex(
+        (item) => item.name === product.name
+      );
+      if (existingIndex !== -1) {
+        cartItems[existingIndex].qty += 1;
+      } else {
+        cartItems.push({
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          qty: 1,
+        });
+      }
+      localStorage.setItem(getCartKey(), JSON.stringify(cartItems));
+      document.getElementById('scanInput').value = '';
+      renderCart();
+    }
+
+    function renderCart() {
+      let cartItems = JSON.parse(localStorage.getItem(getCartKey()) || '[]');
+      const cartRows = document.getElementById('cartRows');
+      cartRows.innerHTML = '';
+      let total = 0;
+      cartItems.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className =
+          'cart-row grid grid-cols-[1fr_2fr_1fr_1fr_1.5fr] gap-4 items-center text-center py-3 border-b border-gray-200';
+        row.innerHTML = `
+          <div><img src="${item.image}" alt="صورة المنتج ${item.name} مربعة 80x80 بكسل" class="w-20 h-20 object-cover rounded-xl border border-gray-200 shadow-sm" /></div>
+          <div class="text-gray-700 font-semibold">${item.name}</div>
+          <div class="quantity">
+            <input type="number" value="${item.qty}" min="1" data-idx="${idx}" class="w-14 text-center rounded-md border border-gray-300 focus:ring-2 focus:ring-[#2196f3] outline-none" />
+          </div>
+          <div class="price text-[#2196f3] font-bold text-lg">${item.price}</div>
+          <div class="actions">
+            <button title="حذف" data-idx="${idx}" class="btn-gradient-dark px-3 py-1 rounded-lg text-white hover:opacity-90 transition delete-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" class="inline-block w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path>
+                <line x1="10" y1="11" x2="10" y2="17"></line>
+                <line x1="14" y1="11" x2="14" y2="17"></line>
+              </svg>
+            </button>
+          </div>
+        `;
+        cartRows.appendChild(row);
+        total += item.price * item.qty;
+      });
+      document.getElementById('total').innerText = total;
+      localStorage.setItem(getCartTotalKey(), total);
+
+      document.querySelectorAll('.quantity input').forEach((input) => {
+        input.addEventListener('input', function () {
+          let cartItems = JSON.parse(localStorage.getItem(getCartKey()) || '[]');
+          const idx = parseInt(this.getAttribute('data-idx'));
+          let val = parseInt(this.value);
+          if (isNaN(val) || val < 1) val = 1;
+          this.value = val;
+          cartItems[idx].qty = val;
+          localStorage.setItem(getCartKey(), JSON.stringify(cartItems));
+          renderCart();
+        });
+      });
+
+      document.querySelectorAll('.delete-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          let cartItems = JSON.parse(localStorage.getItem(getCartKey()) || '[]');
+          const idx = parseInt(this.getAttribute('data-idx'));
+          cartItems.splice(idx, 1);
+          localStorage.setItem(getCartKey(), JSON.stringify(cartItems));
+          renderCart();
+        });
+      });
+    }
+
+    // Add event listener to input to scan product immediately on input change (debounced)
+    let scanTimeout = null;
+    document.getElementById('scanInput').addEventListener('input', function () {
+      clearTimeout(scanTimeout);
+      const val = this.value.trim();
+      if (val === '') return;
+      scanTimeout = setTimeout(() => {
+        const product = products.find((p) => p.code === val);
+        if (product) {
+          scanProduct();
+        }
+      }, 300);
+    });
+
+    document.getElementById('scanInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        scanProduct();
+      }
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', function () {
+      var total = document.getElementById('total').innerText;
+      localStorage.setItem(getCartTotalKey(), total);
+    });
+
+    renderCart();
+  </script>
+
+  <style>
+    /* Responsive adjustments for tablets ~7 inch (width ~600px) */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      nav#sidebar {
+        width: 100% !important;
+        height: auto !important;
+        border-radius: 0 !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        padding: 0.75rem 1rem !important;
+        box-shadow: 0 2px 12px rgba(106, 13, 173, 0.08);
+        border-radius: 0 0 1rem 1rem;
+      }
+      nav#sidebar ul {
+        flex-direction: row !important;
+        gap: 0.75rem !important;
+        width: 100%;
+        justify-content: center;
+      }
+      nav#sidebar ul li a {
+        padding: 0.5rem 1rem !important;
+        font-size: 0.9rem !important;
+      }
+      main {
+        padding: 1rem !important;
+        width: 100% !important;
+      }
+      .cart-row {
+        grid-template-columns: 1fr 2fr 1fr 1fr 1.5fr !important;
+      }
+      .max-w-4xl {
+        max-width: 100% !important;
+      }
+      .w-64 {
+        width: auto !important;
+      }
+      .max-w-md {
+        max-width: 100% !important;
+      }
+    }
+
+    /* For smaller tablets and large phones */
+    @media (max-width: 480px) {
+      nav#sidebar ul li a {
+        font-size: 0.8rem !important;
+        padding: 0.4rem 0.75rem !important;
+      }
+      .cart-row {
+        grid-template-columns: 1fr 2fr 1fr 1fr 1.5fr !important;
+        gap: 2px !important;
+      }
+      .w-20 {
+        width: 60px !important;
+        height: 60px !important;
+      }
+      input[type='number'] {
+        width: 40px !important;
+      }
+      .w-64 {
+        width: 100% !important;
+      }
+      .checkout-btn {
+        width: 100% !important;
+      }
+    }
+  </style>
+</body>
+</html>

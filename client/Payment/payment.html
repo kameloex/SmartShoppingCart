@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment</title>
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Cairo -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      min-height: 100vh;
+    }
+     .navbar {
+      width: 100%;
+      background: linear-gradient(90deg, #fff 60%, #f3eaff 100%);
+      box-shadow: 0 2px 12px rgba(106, 13, 173, 0.08);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      padding: 0 30px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-radius: 0 0 16px 16px;
+      min-height: 64px;
+      overflow-x: auto; /* لإظهار شريط التمرير إذا لزم */
+    }
+    .navbar-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-direction: row;
+      position: absolute;
+      right: 30px;
+      top: 0;
+      height: 100%;
+    }
+    .navbar-toggle {
+      display: none;
+    }
+    .navbar-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+      flex-direction: row;
+      width: 100%;
+    }
+    .nav-link {
+      display: inline-block;
+      padding: 10px 22px;
+      color: #333;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background-color 0.3s, color 0.3s, transform 0.2s;
+      font-weight: 500;
+      font-size: 1.08em;
+      background: transparent;
+      border: none;
+      margin: 0 2px;
+      letter-spacing: 0.5px;
+      flex: 0 0 auto;
+    }
+    .nav-link:hover, .nav-link:focus {
+      background: linear-gradient(90deg, #6a0dad 60%, #2196f3 100%);
+      color: #fff;
+      outline: none;
+      box-shadow: 0 4px 10px rgba(106, 13, 173, 0.13);
+    }
+    /* Responsive Navbar */
+    @media (max-width: 900px) {
+      .navbar {
+        padding: 0 8px;
+        overflow-x: auto; /* هام جدا لإظهار Scroll */
+      }
+      .navbar-links {
+        display: flex;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding: 10px 0;
+        gap: 8px;
+      }
+      .nav-link {
+        flex: 0 0 auto;
+        font-size: 1em;
+        padding: 10px 14px;
+      }
+    }
+    /* محتوى الصفحة */
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-left: 0;
+      padding: 40px 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+    .payment-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      border: 1px solid #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .payment-title {
+      text-align: center;
+      color: #333;
+      margin-bottom: 40px;
+      font-size: 2.2em;
+      font-weight: bold;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    /* زر الرجوع */
+.back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: linear-gradient(45deg,#2196f3,#9c27b0);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+}
+.back-button:hover {
+  background-color: #cbd8e6;
+}
+  </style>
+</head>
+<body>
+ <!-- زر الرجوع -->
+  <button class="back-button" onclick="window.location.href='../Payment/../Scanner/scanner.html'">←Back</button>
+ <main class="main-content">
+        <div class="container">
+            <div class="payment-container">
+                <h2 class="payment-title"> Payment details</h2>
+                
+                <!-- 3D Credit Card -->
+                <div class="card-container">
+                    <div class="credit-card">
+                        <div class="credit-card-inner">
+                            <!-- Front of the card -->
+                            <div class="credit-card-front">
+                                <div class="card-chip"></div>
+                                <div class="card-logo">
+                                    <i class="fab fa-cc-visa"></i>
+                                </div>
+                                <div class="card-number" id="cardNumberDisplay">•••• •••• •••• ••••</div>
+                                <div class="card-info">
+                                    <div class="card-holder">
+                                        <span>حامل البطاقة</span>
+                                        <div id="cardHolderDisplay">اسمك هنا</div>
+                                    </div>
+                                    <div class="card-expiry">
+                                        <span>تنتهي في</span>
+                                        <div><span id="monthDisplay">MM</span>/<span id="yearDisplay">YY</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Back of the card -->
+                            <div class="credit-card-back">
+                                <div class="card-stripe"></div>
+                                <div class="card-signature">
+                                    <div class="signature-line"></div>
+                                    <div class="cvv-label">CVV</div>
+                                    <div class="cvv-box" id="cvvDisplay">•••</div>
+                                </div>
+                                <div class="card-info-back">
+                                    <p>هذه البطاقة ملك للبنك المصدر. استخدمها وفقًا لاتفاقية البطاقة الخاصة بك.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Payment Form -->
+                <form id="paymentForm" class="payment-form">
+                    <div class="form-group mb-3">
+                        <label for="cardNumber" class="form-label">رقم البطاقة</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-credit-card"></i></span>
+                            <input type="text" class="form-control" id="cardNumber" placeholder="أدخل رقم البطاقة" maxlength="19">
+                        </div>
+                        <div class="invalid-feedback" id="cardNumberFeedback"></div>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label for="cardHolder" class="form-label">اسم حامل البطاقة</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                            <input type="text" class="form-control" id="cardHolder" placeholder="أدخل اسم حامل البطاقة">
+                        </div>
+                        <div class="invalid-feedback" id="cardHolderFeedback"></div>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label for="cardPassword" class="form-label">كلمة مرور البطاقة</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-key"></i></span>
+                            <input type="password" class="form-control" id="cardPassword" placeholder="أدخل كلمة مرور البطاقة">
+                        </div>
+                        <div class="invalid-feedback" id="cardPasswordFeedback"></div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">تاريخ انتهاء الصلاحية</label>
+                            <div class="row">
+                                <div class="col-6">
+                                    <select class="form-select" id="expiryMonth">
+                                        <option value="" selected disabled>الشهر</option>
+                                        <option value="01">01</option>
+                                        <option value="02">02</option>
+                                        <option value="03">03</option>
+                                        <option value="04">04</option>
+                                        <option value="05">05</option>
+                                        <option value="06">06</option>
+                                        <option value="07">07</option>
+                                        <option value="08">08</option>
+                                        <option value="09">09</option>
+                                        <option value="10">10</option>
+                                        <option value="11">11</option>
+                                        <option value="12">12</option>
+                                    </select>
+                                    <div class="invalid-feedback" id="expiryMonthFeedback"></div>
+                                </div>
+                                <div class="col-6">
+                                    <select class="form-select" id="expiryYear">
+                                        <option value="" selected disabled>السنة</option>
+                                        <option value="23">2023</option>
+                                        <option value="24">2024</option>
+                                        <option value="25">2025</option>
+                                        <option value="26">2026</option>
+                                        <option value="27">2027</option>
+                                        <option value="28">2028</option>
+                                        <option value="29">2029</option>
+                                        <option value="30">2030</option>
+                                    </select>
+                                    <div class="invalid-feedback" id="expiryYearFeedback"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="cvv" class="form-label">رمز CVV</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="text" class="form-control" id="cvv" placeholder="CVV" maxlength="3">
+                            </div>
+                            <div class="invalid-feedback" id="cvvFeedback"></div>
+                        </div>
+                    </div>
+                    <!-- ------------------------------------------------------------ -->
+                    <!--  دا المفروض يرجع من الtotal لم يحسب اجمالي سعر المنتجات  -->
+                    <div class="form-group mb-3">
+                        <label for="amount" class="form-label">مبلغ الدفع</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-money-bill-wave"></i></span>
+                            <input type="number" class="form-control" id="amount" placeholder="أدخل المبلغ" min="1" step="0.01" readonly>
+                        </div>
+                        <div class="invalid-feedback" id="amountFeedback"></div>
+                    </div>
+                    <!-- ====== رصيد الكوينز واستخدامه ====== -->
+                    <div class="form-group mb-3 coins-box" style="background: linear-gradient(90deg, #a855f7 60%, #2b4cb2 100%); color: #fff; border-radius: 14px; padding: 18px 15px; box-shadow: 0 2px 12px #a855f733;">
+                      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                        <span style="font-size: 1.1rem; font-weight: 600; letter-spacing: 1px; display: flex; align-items: center; gap: 6px;">
+                          <i class="fas fa-coins" style="color: gold; font-size: 1.3em;"></i>
+                          رصيد الكوينز:
+                          <span id="coinsBalance" style="font-size: 1.2em; font-weight: bold;">0</span> 🪙
+                        </span>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                          <input type="number" id="coinsToUse" min="1" value="" placeholder="عدد الكوينز" style="width: 90px; border-radius: 8px; border: none; padding: 6px 10px; color: #7e22ce; font-weight: bold; outline: none; box-shadow: 0 1px 4px #fff7;">
+                          <button type="button" id="useCoinsBtn" style="background: linear-gradient(90deg, #fff 60%, #e9d5ff 100%); color: #7e22ce; border: none; border-radius: 8px; padding: 7px 18px; font-weight: bold; cursor: pointer; transition: 0.2s; box-shadow: 0 1px 4px #fff7;">استخدم الكوينز</button>
+                        </div>
+                      </div>
+                      <div id="coinsMsg" style="margin-top: 10px; display: none;"></div>
+                    </div>
+                    <!-- ------------------------------------------------------------ -->
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="saveCard">
+                        <label class="form-check-label" for="saveCard">
+                            حفظ البطاقة للمدفوعات المستقبلية
+                        </label>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg" id="payButton">ادفع الآن</button>
+                        <a href="index.html" class="btn btn-outline-secondary">إلغاء</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </main>
+
+<div class="modal fade" id="paymentSuccessModal" tabindex="-1" aria-labelledby="paymentSuccessModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="paymentSuccessModalLabel">تمت عملية الدفع بنجاح</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <div class="success-icon mb-4">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h4>شكراً لك!</h4>
+                <p>تمت معالجة عملية الدفع بنجاح.</p>
+                <div class="payment-details mt-3">
+                    <p><strong>المبلغ:</strong> <span id="paidAmount"></span> جنيه</p>
+                    <p><strong>رقم العملية:</strong> <span id="transactionId"></span></p>
+                    <p><strong>التاريخ:</strong> <span id="transactionDate"></span></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='../Scanner/scanner.html'">إغلاق</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+  
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <!-- <script src="main.js"></script> -->
+
+    <script>
+    // دالة تسجيل عمليات الدفع
+    function logTransaction(data) {
+      console.log('عملية الدفع:', data);
+    }
+    
+    // إنشاء 3 بطاقات فيزا افتراضية فقط إذا لم تكن موجودة
+(function createDemoCards() {
+  const demoCards = [
+    {
+      number: '4000123412341234',
+      name: 'أحمد علي',
+      expiry: '12/25',
+      password: '1234',
+      balance: 200000
+    },
+    {
+      number: '4000567856785678',
+      name: 'سارة محمد',
+      expiry: '11/24',
+      password: '5678',
+      balance: 1000
+    },
+    {
+      number: '4000987698769876',
+      name: 'محمد سمير',
+      expiry: '10/23',
+      password: '0000',
+      balance: 500
+    }
+  ];
+  if (!localStorage.getItem('bank_cards')) {
+    localStorage.setItem('bank_cards', JSON.stringify(demoCards));
+    console.log('%cتم إنشاء بطاقات الفيزا الافتراضية:', 'color: green; font-weight: bold;');
+    demoCards.forEach(card => console.log(card));
+  } else {
+    // تأكد أن البطاقات هي فقط الثلاثة
+    const cards = JSON.parse(localStorage.getItem('bank_cards'));
+    if (cards.length !== 3 || cards.some(c => !demoCards.find(d => d.number === c.number))) {
+      localStorage.setItem('bank_cards', JSON.stringify(demoCards));
+      console.log('%cتم إعادة ضبط بطاقات الفيزا الافتراضية:', 'color: orange; font-weight: bold;');
+      demoCards.forEach(card => console.log(card));
+    } else {
+      console.log('%cبطاقات الفيزا الافتراضية موجودة بالفعل:', 'color: blue; font-weight: bold;');
+      cards.forEach(card => console.log(card));
+    }
+  }
+})();
+    // جلب الإيميل الحالي من localStorage
+    function getCurrentUserEmail() {
+      return localStorage.getItem('userEmail') || '';
+    }
+    // عند تحميل الصفحة، اجلب إجمالي السلة من localStorage وضعه في خانة المبلغ
+    window.addEventListener('DOMContentLoaded', function() {
+      var userEmail = getCurrentUserEmail();
+      var total = localStorage.getItem('cart_total_' + userEmail) || localStorage.getItem('cart_total');
+      if (total) {
+        document.getElementById('amount').value = total;
+      }
+      document.getElementById('coinsBalance').textContent = localStorage.getItem('user_coins_' + userEmail) || 0;
+    });
+    // عند إدخال رقم البطاقة، أظهر الاسم وتاريخ الانتهاء تلقائياً
+    document.getElementById('cardNumber').addEventListener('input', function() {
+      const cards = JSON.parse(localStorage.getItem('bank_cards') || '[]');
+      const card = cards.find(c => c.number === this.value);
+      if (card) {
+        document.getElementById('cardHolder').value = card.name;
+        document.getElementById('expiryMonth').value = card.expiry.split('/')[0];
+        document.getElementById('expiryYear').value = card.expiry.split('/')[1].slice(-2);
+      }
+    });
+    // منطق استخدام الكوينز مع رسالة ملونة
+    document.getElementById('useCoinsBtn').onclick = function() {
+      let userEmail = getCurrentUserEmail();
+      let coinsBalance = parseInt(localStorage.getItem('user_coins_' + userEmail) || '0');
+      let coinsToUse = parseInt(document.getElementById('coinsToUse').value || '0');
+      let amount = parseFloat(document.getElementById('amount').value);
+      let msg = document.getElementById('coinsMsg');
+      function showMsg(text, color) {
+        msg.style.display = 'block';
+        msg.style.background = color;
+        msg.style.color = '#fff';
+        msg.style.padding = '8px 12px';
+        msg.style.borderRadius = '8px';
+        msg.style.fontWeight = 'bold';
+        msg.textContent = text;
+        setTimeout(()=>{msg.style.display='none';}, 2500);
+      }
+      if (!coinsToUse || coinsToUse < 1) {
+        showMsg('أدخل عدد الكوينز المراد استخدامهم', '#f43f5e');
+        return;
+      }
+      if (coinsToUse > coinsBalance) {
+        showMsg('رصيد الكوينز غير كافٍ!', '#f43f5e');
+        return;
+      }
+      if (coinsToUse > amount) {
+        showMsg('لا يمكنك استخدام كوينز أكثر من قيمة المبلغ!', '#f43f5e');
+        return;
+      }
+      coinsBalance -= coinsToUse;
+      amount -= coinsToUse;
+      localStorage.setItem('user_coins_' + userEmail, coinsBalance);
+      document.getElementById('coinsBalance').textContent = coinsBalance;
+      document.getElementById('amount').value = amount;
+      document.getElementById('coinsToUse').value = '';
+      showMsg('تم استخدام ' + coinsToUse + ' كوينز! تم خصم قيمتهم من المبلغ.', '#22c55e');
+    };
+    // عند الضغط على زر الدفع
+    document.getElementById('paymentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const userEmail = getCurrentUserEmail();
+      const number = document.getElementById('cardNumber').value;
+      const password = document.getElementById('cardPassword').value;
+      const amount = parseFloat(document.getElementById('amount').value);
+      const month = document.getElementById('expiryMonth').value;
+      const year = document.getElementById('expiryYear').value;
+      const cards = JSON.parse(localStorage.getItem('bank_cards'));
+      const card = cards.find(c => c.number === number);
+      // تحقق من وجود البطاقة وصحة البيانات
+      if (!card) {
+        logTransaction({amount, status: 'failed', reason: 'رقم البطاقة غير صحيح أو غير موجود'});
+        alert('فشل الدفع: رقم البطاقة غير صحيح أو غير موجود!');
+        return;
+      }
+      if (card.password !== password) {
+        logTransaction({amount, status: 'failed', reason: 'كلمة المرور غير صحيحة'});
+        alert('فشل الدفع: كلمة المرور غير صحيحة!');
+        return;
+      }
+      if (card.expiry !== `${month}/${year}` && card.expiry !== `${month}/20${year}`) {
+        logTransaction({amount, status: 'failed', reason: 'تاريخ الانتهاء غير صحيح'});
+        alert('فشل الدفع: تاريخ الانتهاء غير صحيح!');
+        return;
+      }
+      if (amount > card.balance) {
+        logTransaction({amount, status: 'failed', reason: 'لا يوجد رصيد كافٍ في البطاقة'});
+        alert('فشل الدفع: لا يوجد رصيد كافٍ في البطاقة!');
+        return;
+      }
+      // عند نجاح الدفع
+      logTransaction({amount, status: 'success'});
+      // خصم المبلغ وتحديث الرصيد
+      card.balance -= amount;
+      localStorage.setItem('bank_cards', JSON.stringify(cards));
+      // منطق الكوينز
+      let coins = Math.floor(amount / 10); // 1 كوين لكل 10 جنيه
+      let userCoins = parseInt(localStorage.getItem('user_coins_' + userEmail) || '0');
+      userCoins += coins;
+      localStorage.setItem('user_coins_' + userEmail, userCoins);
+      document.getElementById('coinsBalance').textContent = userCoins;
+      // مسح العربة بعد الدفع
+      localStorage.removeItem('cartItems_' + userEmail);
+      localStorage.removeItem('cart_total_' + userEmail);
+      // عرض نافذة النجاح وتفاصيل العملية
+      document.getElementById('paidAmount').textContent = amount;
+      document.getElementById('transactionId').textContent = Math.floor(Math.random()*9000000+1000000);
+      document.getElementById('transactionDate').textContent = new Date().toLocaleDateString('ar-EG');
+      const paymentSuccessModal = new bootstrap.Modal(document.getElementById('paymentSuccessModal'));
+      paymentSuccessModal.show();
+      // رسالة نجاح فورية
+      alert('تم الدفع بنجاح! شكراً لك.');
+      document.getElementById('paymentSuccessModal').addEventListener('hidden.bs.modal', function () {
+        window.location.href = '../Scanner/scanner.html';
+      });
+    });
+    // عطل إمكانية حفظ بطاقة جديدة
+    document.getElementById('saveCard').disabled = true;
+    document.getElementById('saveCard').parentElement.style.opacity = '0.5';
+    document.getElementById('saveCard').parentElement.title = 'لا يمكن حفظ بطاقات جديدة في وضع الاختبار';
+    </script>
+</body>
+</html>

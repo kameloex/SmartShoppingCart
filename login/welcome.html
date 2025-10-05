@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome</title>
+  <link rel="stylesheet" href="welcome.css" />
+</head>
+<body>
+
+  <!-- لودر التحميل -->
+  <div class="loader" id="loader">
+    <div class="bar1"></div>
+    <div class="bar2"></div>
+    <div class="bar3"></div>
+    <div class="bar4"></div>
+    <div class="bar5"></div>
+    <div class="bar6"></div>
+    <div class="bar7"></div>
+    <div class="bar8"></div>
+    <div class="bar9"></div>
+  </div>
+
+  <!-- رسالة الترحيب -->
+  <div id="welcome-container" style="display: none; text-align: center; padding-top: 100px;">
+    <h1 style="font-size: 48px; color: #832bb2;">Welcome, <span id="username"></span>!</h1>
+    <p style="font-size: 20px; color: #555;">We're glad to have you here 🎉
+    
+    </p>
+<button class="flip-card__btn" onclick="startShopping()">Start Shopping</button>
+
+
+  </div>
+
+
+  <!-- JavaScript لجلب الاسم من localStorage -->
+  <script>
+    window.onload = function () {
+      const name = localStorage.getItem("userName") || "User";
+      document.getElementById("username").textContent = name;
+
+      setTimeout(() => {
+        document.getElementById("loader").style.display = "none";
+        document.getElementById("welcome-container").style.display = "block";
+      }, 2500);
+    };
+    function startShopping() {
+      window.location.href = "../client/Scanner/scanner.html";
+    }
+  </script>
+
+</body>
+</html>

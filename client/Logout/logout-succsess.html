@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تم تسجيل الخروج</title>
+  <link href="https://cdn.tailwindcss.com" rel="stylesheet" />
+  <style>
+    body {
+      background: linear-gradient(to right, #e0eaff, #fce4ec);    
+      font-family: 'Cairo', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .message {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .message h1 {
+      font-size: 28px;
+      color: #921ed1;
+      margin-bottom: 10px;
+    }
+
+    .message p {
+      font-size: 18px;
+      color: #444;
+    }
+  </style>
+
+  <script>
+    // إعادة التوجيه بعد 5 ثواني
+    setTimeout(function () {
+      window.location.href = "../../index.html"; // غيّريها لو اسم صفحة تسجيل الدخول مختلف
+    }, 5000);
+  </script>
+</head>
+<body>
+  <div class="message">
+    <h1>تم إنهاء عملية التسوق بنجاح 🛒</h1>
+    <p>شكراً لاستخدامك PAYNGO. نراك قريبًا!</p>
+    <p>سيتم ارسال الايصال عبر البريد الالكتروني📥</p>
+  </div>
+</body>
+</html>

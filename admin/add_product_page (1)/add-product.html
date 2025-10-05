@@ -1,0 +1,609 @@
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>لوحة تحكم المتجر - إدارة المنتجات</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      --primary-purple: #6a0dad;
+      --light-purple: #e0b0ff;
+      --soft-gray: #f0f2f5;
+      --dark-text: #333;
+      --light-text: #fff;
+      --card-bg: #ffffff;
+      --border-color: #e0e0e0;
+      --shadow-color: rgba(0, 0, 0, 0.08);
+      --hover-shadow: rgba(0, 0, 0, 0.15);
+      --input-border: #ccc;
+      --input-focus-border: #888;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: var(--dark-text);
+      min-height: 100vh;
+      direction: rtl;
+    }
+
+    .dashboard-container {
+      display: flex;
+      width: 100%;
+      max-width: 1400px;
+      background-color: transparent;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px var(--shadow-color);
+      min-height: 100vh;
+      margin: 0 auto;
+      direction: rtl;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: var(--card-bg);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border-color);
+      border-radius: 16px 0 0 16px;
+      min-height: 100vh;
+      box-shadow: -4px 0 12px rgba(150, 90, 220, 0.2);
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .sidebar-header h3 {
+      color: var(--primary-purple);
+      font-size: 2em;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .sidebar-header p {
+      color: var(--primary-purple);
+      font-weight: 500;
+      margin-top: 6px;
+      opacity: 0.8;
+    }
+
+    .sidebar-nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar-nav li {
+      margin-bottom: 10px;
+    }
+
+    .sidebar-nav .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 15px;
+      color: var(--dark-text);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+      font-weight: 500;
+      gap: 10px;
+      justify-content: flex-start;
+    }
+
+    .sidebar-nav .nav-item i {
+      margin-left: 0;
+      margin-right: 10px;
+      font-size: 1.1em;
+      color: var(--primary-purple);
+      order: 0;
+    }
+
+    .sidebar-nav .nav-item span,
+    .sidebar-nav .nav-item:not(.nav-item) {
+      order: 1;
+    }
+
+    .sidebar-nav .nav-item:hover {
+      background-color: var(--primary-purple);
+      color: var(--light-text);
+      transform: translateX(-5px);
+    }
+
+    .sidebar-nav .nav-item:hover i {
+      color: var(--light-text);
+    }
+
+    .sidebar-nav .nav-item.active {
+      background-color: transparent;
+      color: var(--dark-text);
+      box-shadow: none;
+    }
+
+    .sidebar-nav .nav-item.active i {
+      color: var(--primary-purple);
+    }
+
+    /* Add active styles to "إضافة أو تعديل" */
+    .sidebar-nav .nav-item.add-edit-active {
+      background-color: var(--primary-purple);
+      color: var(--light-text);
+      box-shadow: 0 4px 10px rgba(106, 13, 173, 0.3);
+      transform: translateX(-5px);
+    }
+
+    .sidebar-nav .nav-item.add-edit-active i {
+      color: var(--light-text);
+    }
+
+    main.main-content {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 30px 30px 40px 30px;
+      background: var(--card-bg);
+      border-radius: 0 16px 16px 0;
+      min-height: 100vh;
+      overflow-y: auto;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    h1.page-title {
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 2.8em;
+      font-weight: 700;
+      color: var(--dark-text);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    /* Form and preview container */
+    .form-preview-container {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Product Preview Section */
+    .product-preview-section {
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      padding: 25px 20px 20px 20px;
+      max-width: 380px;
+      flex: 1 1 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--dark-text);
+    }
+
+    .product-preview-section h2 {
+      font-size: 1.4em;
+      font-weight: 700;
+      color: var(--primary-purple);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .product-image-wrapper {
+      width: 140px;
+      height: 140px;
+      background: var(--soft-gray);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px #e0e0e0;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    #preview-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .product-details {
+      width: 100%;
+      font-size: 1em;
+      color: var(--dark-text);
+      line-height: 1.4;
+    }
+
+    .product-details p {
+      margin-bottom: 10px;
+    }
+
+    .product-details .label {
+      font-weight: 600;
+      color: var(--primary-purple);
+      min-width: 80px;
+      display: inline-block;
+    }
+
+    /* Form Input Section */
+    .form-input-section {
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      padding: 25px 20px 20px 20px;
+      max-width: 380px;
+      flex: 1 1 320px;
+      display: flex;
+      flex-direction: column;
+      color: var(--dark-text);
+    }
+
+    .form-input-section h2 {
+      font-size: 1.4em;
+      font-weight: 700;
+      color: var(--primary-purple);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    form.offer-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #222e3c;
+      font-size: 1em;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+      padding: 10px 12px;
+      border: 1.5px solid var(--input-border);
+      border-radius: 12px;
+      background: var(--soft-gray);
+      font-size: 1em;
+      box-shadow: 0 2px 8px #f0f0f0;
+      outline: none;
+      transition: box-shadow 0.3s, border 0.3s;
+      font-family: 'Poppins', sans-serif;
+      resize: vertical;
+    }
+
+    input[type="file"] {
+      padding: 8px 0;
+      border-radius: 10px;
+      background: var(--soft-gray);
+      border: 1.5px solid var(--input-border);
+      font-size: 0.95em;
+      color: #444;
+      box-shadow: 0 1px 4px #f0f0f0;
+      outline: none;
+      transition: box-shadow 0.3s, border 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    textarea:focus,
+    select:focus,
+    input[type="file"]:focus {
+      box-shadow: 0 2px 12px #b3e5fc;
+      border: 1.5px solid var(--primary-purple);
+    }
+
+    textarea {
+      min-height: 70px;
+    }
+
+    .save-offer-btn {
+      background: linear-gradient(to right, #2196f3, var(--primary-purple));
+      color: var(--light-text);
+      border: none;
+      padding: 12px 0;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1.05em;
+      font-weight: 700;
+      transition: background 0.3s, box-shadow 0.3s;
+      letter-spacing: 1px;
+      width: 100%;
+      box-shadow: 0 2px 8px #e0ffe0;
+    }
+
+    .save-offer-btn:hover {
+      background: linear-gradient(to right, #1976d2, #5a0d8a);
+      box-shadow: 0 4px 15px rgba(106, 13, 173, 0.5);
+    }
+
+    /* Sidebar nav item text */
+    .sidebar-nav .nav-item span {
+      font-weight: 600;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+      .dashboard-container {
+        max-width: 100%;
+      }
+      main.main-content {
+        padding: 25px 20px;
+      }
+      .form-preview-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .product-preview-section,
+      .form-input-section {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .dashboard-container {
+        flex-direction: column;
+        min-height: auto;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        border-radius: 16px 16px 0 0;
+        box-shadow: none;
+        padding: 15px 20px;
+        flex-direction: row;
+        justify-content: space-around;
+        border-left: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .sidebar-header {
+        display: none;
+      }
+      .sidebar-nav ul {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+      }
+      .sidebar-nav li {
+        margin-bottom: 0;
+      }
+      .sidebar-nav .nav-item {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
+      main.main-content {
+        border-radius: 0 0 16px 16px;
+        margin-top: 0;
+        min-height: auto;
+        padding: 20px 15px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .product-preview-section,
+      .form-input-section {
+        padding: 15px 10px 15px 10px;
+      }
+      .form-group {
+        gap: 4px;
+      }
+      .save-offer-btn {
+        font-size: 1em;
+        padding: 12px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container" dir="rtl" lang="ar">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="القائمة الجانبية">
+      <div class="sidebar-header">
+        <h3>لوحة التحكم</h3>
+        <p id="adminName">مرحباً بك!</p>
+      </div>
+      <nav class="sidebar-nav" aria-label="روابط التنقل">
+        <ul>
+          <li><a href="../Dashpord/index.html" class="nav-item" aria-current="page"><i class="fas fa-th-large"></i><span>لوحة التحكم</span></a></li>
+          <li><a href="add-product.html" class="nav-item add-edit-active"><i class="fas fa-plus-circle"></i><span>إضافة أو تعديل</span></a></li>
+          <li><a href="../products.html" class="nav-item"><i class="fas fa-box"></i><span>المنتجات</span></a></li>
+          <li><a href="../categories/categoris.html" class="nav-item"><i class="fas fa-tags"></i><span>الفئات</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content" role="main" aria-label="محتوى لوحة التحكم">
+      <h1 class="page-title"> إدارة المنتجات</h1>
+      <div class="form-preview-container">
+        <!-- Product Preview Section -->
+        <section class="product-preview-section" aria-label="معاينة المنتج">
+          <h2>معاينة المنتج</h2>
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              <img id="preview-image" src="el doksh photo.jpg" alt="صورة المنتج" />
+            </div>
+            <div class="product-details">
+              <p><span class="label">الاسم:</span> <span id="preview-name">اسم المنتج</span></p>
+              <p><span class="label">السعر:</span> <span id="preview-price">0.00 $</span></p>
+              <p><span class="label">الوصف:</span> <span id="preview-description">وصف مختصر للمنتج سيظهر هنا.</span></p>
+              <p><span class="label">الفئة:</span> <span id="preview-category">إلكترونيات</span></p>
+              <p><span class="label">الكمية:</span> <span id="preview-quantity">0</span></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Form Input Section -->
+        <section class="form-input-section" aria-label="إضافة أو تعديل المنتج">
+          <h2>إضافة / تعديل عرض</h2>
+          <form class="offer-form" novalidate>
+            <div class="form-group">
+              <label for="product-name">اسم المنتج</label>
+              <input type="text" id="product-name" placeholder="أدخل اسم المنتج" oninput="updatePreview('name', this.value)" required />
+            </div>
+            <div class="form-group">
+              <label for="price">السعر</label>
+              <input type="number" id="price" placeholder="0.00" step="0.01" min="0" oninput="updatePreview('price', parseFloat(this.value || 0).toFixed(2) + ' $')" required />
+            </div>
+            <div class="form-group">
+              <label for="description">الوصف</label>
+              <textarea id="description" rows="4" placeholder="أدخل وصف المنتج" oninput="updatePreview('description', this.value)" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="category">الفئة</label>
+              <select id="category" onchange="updatePreview('category', this.value)" required>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="quantity">الكمية</label>
+              <input type="number" id="quantity" placeholder="0" min="0" oninput="updatePreview('quantity', this.value)" required />
+            </div>
+            <div class="form-group">
+              <label for="image-upload">رفع صورة</label>
+              <input type="file" id="image-upload" accept="image/*" onchange="previewImage(event)" />
+            </div>
+            <button type="submit" class="save-offer-btn" aria-label="حفظ العرض">حفظ العرض</button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function updatePreview(field, value) {
+      const previewElement = document.getElementById(`preview-${field}`);
+      if (previewElement) {
+        previewElement.textContent = value || (field === 'price' ? '0.00 $' : field === 'quantity' ? '0' : `لا يوجد ${field}`);
+      }
+    }
+
+    function previewImage(event) {
+      const reader = new FileReader();
+      reader.onload = function() {
+        const previewImageElement = document.getElementById('preview-image');
+        if (reader.result) {
+          previewImageElement.src = reader.result;
+          previewImageElement.classList.remove('hidden-image');
+        } else {
+          previewImageElement.src = '';
+          previewImageElement.classList.add('hidden-image');
+        }
+      }
+      if (event.target.files[0]) {
+        reader.readAsDataURL(event.target.files[0]);
+      } else {
+        const previewImageElement = document.getElementById('preview-image');
+        previewImageElement.src = '';
+        previewImageElement.classList.add('hidden-image');
+      }
+    }
+
+    // إدارة الفئات
+    function getCategories() {
+      const categories = JSON.parse(localStorage.getItem('clientCategories') || '[]');
+      if (categories.length > 0) {
+        return categories;
+      }
+      return ['معلبات', 'مشروبات', 'إلكترونيات'];
+    }
+
+    function saveCategories(categories) {
+      localStorage.setItem('clientCategories', JSON.stringify(categories));
+    }
+
+    function renderCategories() {
+      const categories = getCategories();
+      const select = document.getElementById('category');
+      if (!select) return;
+      select.innerHTML = '';
+      categories.forEach(cat => {
+        const option = document.createElement('option');
+        option.value = cat;
+        option.textContent = cat;
+        select.appendChild(option);
+      });
+      if (categories.length === 0) {
+        const option = document.createElement('option');
+        option.value = '';
+        option.textContent = 'لا توجد فئات';
+        select.appendChild(option);
+      }
+      // Set default preview category
+      updatePreview('category', select.value || 'لا توجد فئات');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategories();
+
+      // عرض اسم المدير إذا موجود
+      const adminName = localStorage.getItem("userName");
+      if (adminName) {
+        const adminNameEl = document.getElementById('adminName');
+        if (adminNameEl) adminNameEl.textContent = `مرحباً ${adminName}!`;
+      }
+
+      // تهيئة المعاينة الافتراضية
+      updatePreview('name', 'اسم المنتج');
+      updatePreview('price', '0.00 $');
+      updatePreview('description', 'وصف مختصر للمنتج سيظهر هنا.');
+      updatePreview('quantity', '0');
+    });
+
+    document.querySelector('.offer-form').onsubmit = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('product-name').value.trim();
+      const price = document.getElementById('price').value.trim();
+      const description = document.getElementById('description').value.trim();
+      const category = document.getElementById('category').value;
+      const quantity = document.getElementById('quantity').value.trim();
+
+      if (!name || !price || !description || !category || !quantity) {
+        alert('يرجى ملء جميع الحقول بشكل صحيح.');
+        return;
+      }
+
+      let products = JSON.parse(localStorage.getItem('products') || '[]');
+
+      // إضافة المنتج الجديد
+      products.push({ name, price, description, category, quantity });
+
+      localStorage.setItem('products', JSON.stringify(products));
+      localStorage.setItem('clientProducts', JSON.stringify(products));
+
+      alert('تم حفظ المنتج بنجاح!');
+
+      this.reset();
+
+      updatePreview('name', 'اسم المنتج');
+      updatePreview('price', '0.00 $');
+      updatePreview('description', 'وصف مختصر للمنتج سيظهر هنا.');
+      updatePreview('category', category);
+      updatePreview('quantity', '0');
+
+      // Reset image preview to default or blank
+      const previewImageElement = document.getElementById('preview-image');
+      previewImageElement.src = 'el doksh photo.jpg';
+    };
+  </script>
+</body>
+</html>

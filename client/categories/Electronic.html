@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قسم الإلكترونيات</title>
+  <link rel="stylesheet" href="Electronic.css">
+</head>
+<body>
+
+  <!-- زر الرجوع -->
+  <button class="back-button" onclick="window.location.href='categoris.html'">←Back</button>
+
+  <h1 class="page-title">منتجات قسم الإلكترونيات</h1>
+
+  <div class="products-container">
+
+    <!-- المنتج 1 -->
+    <div class="product-card">
+  <img src="img/لاب.jpg" alt="">
+      <div class="details">
+        <h2>لابتوب HP</h2>
+        <p>السعر: 15,000 جنيه</p>
+        <p>الضمان: سنتين</p>
+      </div>
+      <button class="add-to-cart">أضف إلى السلة</button>
+    </div>
+
+    <!-- المنتج 2 -->
+    <div class="product-card">
+  <img src="img/ايفون.jpg" alt="">
+      <div class="details">
+        <h2>هاتف iphone</h2>
+        <p>السعر: 10,500 جنيه</p>
+        <p>الضمان: سنة</p>
+      </div>
+      <button class="add-to-cart">أضف إلى السلة</button>
+    </div>
+
+    <!-- المنتج 3 -->
+    <div class="product-card">
+<img src="img/تابلت.jpg" alt="">
+      <div class="details">
+        <h2>تابلت sumsung</h2>   
+        <p>السعر: 850 جنيه</p>
+        <p>الضمان: 6 شهور</p>
+      </div>
+      <button class="add-to-cart">أضف إلى السلة</button>
+    </div>
+
+    <!-- المنتج 4 -->
+    <div class="product-card">
+   <img src="img/شاشه.jpg" alt="">
+      <div class="details">
+        <h2>شاشه عرض</h2>
+        <p>السعر: 1,250 جنيه</p>
+        <p>الضمان: سنة</p>
+      </div>
+      <button class="add-to-cart">أضف إلى السلة</button>
+    </div>
+
+  </div>
+
+<script>
+function getCurrentUserEmail() {
+  return localStorage.getItem('userEmail') || '';
+}
+document.querySelectorAll('.product-card').forEach(function(card) {
+  card.querySelector('.add-to-cart').onclick = function() {
+    const name = card.querySelector('h2').innerText.trim();
+    const price = parseFloat(card.querySelector('p').innerText.replace(/[^\d.]/g, ''));
+    let image = card.querySelector('img').getAttribute('src');
+    // تحويل مسار الصورة إلى مسار نسبي صحيح
+    if (image.startsWith('img/')) {
+      image = '../categories/' + image;
+    }
+    const userEmail = getCurrentUserEmail();
+    const cartKey = 'cartItems_' + userEmail;
+    let cartItems = JSON.parse(localStorage.getItem(cartKey) || '[]');
+    const existing = cartItems.find(item => item.name === name);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cartItems.push({ name, price, image, qty: 1 });
+    }
+    localStorage.setItem(cartKey, JSON.stringify(cartItems));
+    alert('تمت إضافة المنتج للعربة!');
+  };
+});
+</script>
+
+</body>
+</html>
